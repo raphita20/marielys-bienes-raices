@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  colorScheme: "light",
+  colorScheme: "only light",
   themeColor: "#faf7f4",
 };
 
@@ -18,7 +18,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html
+      lang="es"
+      style={{
+        colorScheme: "only light",
+        backgroundColor: "#faf7f4",
+        color: "#242122",
+      }}
+    >
+      <head>
+        {/* Compatibility with older Safari versions before color-scheme. */}
+        <meta name="supported-color-schemes" content="light" />
+      </head>
       <body>{children}</body>
     </html>
   );

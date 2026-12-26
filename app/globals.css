@@ -1,5 +1,7 @@
 :root {
   /* Preserve the brand palette even when the device prefers dark mode. */
+  supported-color-schemes: light;
+  color-scheme: light;
   color-scheme: only light;
   --ivory: #faf7f4;
   --white: #fff;

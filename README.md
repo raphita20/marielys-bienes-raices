@@ -22,7 +22,7 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 - Texto principal `#242122`, secundario `#494144` y botones vino `#7E3547`. El dorado claro se reserva para decoración.
 - Contrastes calculados: principal sobre marfil 14,95:1; secundario sobre marfil 9,27:1 y sobre rosa 7,71:1; blanco sobre botón vino 8,44:1.
 - La tipografía no se reduce en móvil. Buscador en una columna en pantallas pequeñas y controles táctiles de al menos 44 px.
-- Paleta clara fija: `color-scheme: only light` y metadatos `color-scheme: light` / `theme-color: #faf7f4`, independientemente de la preferencia de modo oscuro del sistema. No se desactivan los ajustes de accesibilidad de colores forzados; extensiones o filtros de inversión del dispositivo pueden seguir alterando la pantalla.
+- Paleta clara fija: `color-scheme: only light` tanto en HTML inicial como en CSS y metadatos, con alternativa `light` para navegadores antiguos. Se añade `supported-color-schemes: light` para versiones antiguas de Safari y `theme-color: #faf7f4` para navegadores compatibles. No se desactivan los ajustes de accesibilidad de colores forzados; extensiones o filtros de inversión del dispositivo pueden seguir alterando la pantalla. La barra y los menús del navegador pertenecen al navegador: el sitio solo puede sugerir su color, no controlar toda su interfaz.
 - Revisión de la portada sin desbordamiento horizontal a 320, 390, 768 y 1280 px. La compilación de producción pasa. Esto no sustituye las pruebas con datos reales y la revisión de integración de Supabase.
 
 ## Desarrollo local
@@ -46,6 +46,25 @@ npm run typecheck
 npm run build
 npm audit
 ```
+
+### Pruebas de apariencia móvil
+
+```sh
+npx playwright install chromium webkit
+npm run build
+npm run test:theme
+```
+
+Las pruebas usan Chromium con perfil Android y WebKit con perfil iPhone, comparan la paleta al cambiar de preferencia clara a oscura, verifican el HTML sin JavaScript y revisan el panel privado. En Chromium se activa además `Emulation.setAutoDarkModeOverride` para probar la exclusión del oscurecimiento automático. Las capturas quedan en `test-results/`, excluido de Git. Son pruebas de motores y perfiles emulados, no certificación en teléfonos físicos ni en todas las versiones de Chrome/Safari.
+
+Para ejecutar las mismas pruebas contra la web publicada (PowerShell):
+
+```powershell
+$env:PLAYWRIGHT_BASE_URL = 'https://marielys-bienes-raices.vercel.app'
+npm run test:theme
+```
+
+Fuentes: [Chrome: exclusión de Auto Dark Theme](https://developer.chrome.com/blog/auto-dark-theme#how-to-opt-out-of-auto-dark-theme), [WebKit: soporte de modo oscuro y nombre heredado](https://webkit.org/blog/8840/dark-mode-support-in-webkit/). No se utilizan filtros de inversión, imágenes de fondo ficticias ni desactivación de ajustes de accesibilidad para engañar al navegador.
 
 ## Configurar Supabase
 

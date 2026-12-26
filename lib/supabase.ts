@@ -3,9 +3,20 @@ import { createClient } from "@supabase/supabase-js";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 export const configured = Boolean(url && key);
+let browserClient: ReturnType<typeof createClient> | undefined;
 export function getSupabase() {
   if (!url || !key) throw new Error("Falta configurar Supabase.");
-  return createClient(url, key);
+  if (typeof window !== "undefined") {
+    browserClient ??= createClient(url, key);
+    return browserClient;
+  }
+  return createClient(url, key, {
+    auth: {
+      persistSession: false,
+      autoRefreshToken: false,
+      detectSessionInUrl: false,
+    },
+  });
 }
 export type Property = {
   id: string;

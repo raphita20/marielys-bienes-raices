@@ -13,6 +13,31 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 - Sin datos inventados, usuarios de prueba ni credenciales incorporadas.
 - Sin conexión configurada muestra una página inicial, no una falsa conexión activa.
 
+## Panel de Marielys: pensado para el teléfono
+
+- `/admin`: acceso privado con correo y contraseña, botón para mostrar/ocultar la contraseña y campos de al menos 16 px. Sin Supabase configurado, el acceso queda deshabilitado con una explicación, nunca se simula un inicio de sesión.
+- Vista de inmuebles con tarjetas, búsqueda, filtros, estados, borradores y acciones de edición/ocultación/eliminación. Eliminar requiere confirmación.
+- Publicación guiada en cuatro pasos: inmueble; ubicación/precio/características; fotos; revisión. Se conservan los campos del esquema original, sin necesidad de otra migración. Parqueos, amueblado, mascotas, servicios, depósito y requisitos se incluyen en la descripción, con una guía de escritura opcional.
+- Al crear un inmueble se guarda un borrador antes de cargar fotos. Los cambios de texto de anuncios existentes se guardan al terminar; las fotos se guardan inmediatamente. El panel explica esta diferencia.
+- Galería múltiple o cámara (según soporte y permisos del teléfono), selección de portada y botones para ordenar sin arrastrar.
+- Optimización local de fotos: originales de hasta 25 MB se convierten secuencialmente a JPG, lado mayor máximo 1920 px y archivo final de hasta 5 MB. Se elimina metadata EXIF al recodificar. HEIC/HEIF solo puede convertirse si el navegador es capaz de decodificarlo; en caso contrario se muestra cómo usar JPG.
+- Botonera persistente al pie con zona segura del dispositivo, textos legibles y paleta clara independiente de la preferencia oscura.
+- La recuperación de contraseña se gestiona por el administrador; todavía no existe un flujo de recuperación autónoma por correo.
+
+### Demostración sin datos reales
+
+`/admin/vista-previa` permite validar el diseño y el flujo completo desde cualquier teléfono. Está marcado como **demostración**, usa exclusivamente registros ficticios en memoria y archivos locales temporales; no crea clientes Supabase ni accede a datos privados. Los cambios se pierden al recargar. No permite saltarse la autorización de `/admin` ni publica en el catálogo real. No contiene credenciales de prueba.
+
+Para probar el panel con perfiles Android/Chromium e iPhone/WebKit:
+
+```sh
+npx playwright install chromium webkit
+npm run build
+npm run test:owner
+```
+
+Se prueban acceso sin autorización, búsqueda y filtros, validación por pasos, borradores, carga/reducción de fotos, portada, publicación de demostración, ocultación, edición, eliminación, rechazo de archivos incompatibles y diseño a 320 px. Son pruebas de interfaz con el almacén aislado de demostración; la integración con Supabase/RLS necesita verificarse por separado con el proyecto real.
+
 **Pendiente del propietario:** proyecto Supabase, cuenta propietaria, número de WhatsApp, ciudad/país, moneda definitiva, fotos reales y publicación en Vercel. La ilustración de la sección de presentación es un monograma, no un retrato generado ni una persona sustituta. La imagen adjunta en el chat no está disponible como archivo en el repositorio: falta integrar el recorte del retrato cuando se tenga el archivo accesible. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
 
 ## Legibilidad

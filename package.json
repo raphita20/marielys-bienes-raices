@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:theme": "playwright test tests/theme.spec.ts"
+    "test:theme": "playwright test tests/theme.spec.ts",
+    "test:owner": "playwright test tests/owner.spec.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",

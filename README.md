@@ -22,6 +22,7 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 - Texto principal `#242122`, secundario `#494144` y botones vino `#7E3547`. El dorado claro se reserva para decoración.
 - Contrastes calculados: principal sobre marfil 14,95:1; secundario sobre marfil 9,27:1 y sobre rosa 7,71:1; blanco sobre botón vino 8,44:1.
 - La tipografía no se reduce en móvil. Buscador en una columna en pantallas pequeñas y controles táctiles de al menos 44 px.
+- Paleta clara fija: `color-scheme: only light` y metadatos `color-scheme: light` / `theme-color: #faf7f4`, independientemente de la preferencia de modo oscuro del sistema. No se desactivan los ajustes de accesibilidad de colores forzados; extensiones o filtros de inversión del dispositivo pueden seguir alterando la pantalla.
 - Revisión de la portada sin desbordamiento horizontal a 320, 390, 768 y 1280 px. La compilación de producción pasa. Esto no sustituye las pruebas con datos reales y la revisión de integración de Supabase.
 
 ## Desarrollo local

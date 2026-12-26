@@ -1,4 +1,6 @@
 :root {
+  /* Preserve the brand palette even when the device prefers dark mode. */
+  color-scheme: only light;
   --ivory: #faf7f4;
   --white: #fff;
   --rose: #f2dfdc;
@@ -16,6 +18,7 @@
   box-sizing: border-box;
 }
 html {
+  background: var(--ivory);
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
   -webkit-text-size-adjust: 100%;
@@ -338,6 +341,11 @@ input::placeholder,
 textarea::placeholder {
   color: #5d5558;
   opacity: 1;
+}
+select option,
+select optgroup {
+  background: var(--white);
+  color: var(--ink);
 }
 .select-wrap {
   display: flex;

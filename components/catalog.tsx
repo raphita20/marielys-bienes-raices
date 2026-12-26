@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -358,24 +359,21 @@ export function Catalog({
         </section>
         <section className="about-section" id="nosotros">
           <div className="container about-grid">
-            <div
-              className="about-art"
-              aria-label="Monograma de Marielys Carvajal"
-            >
-              <div className="art-frame">
-                <span className="eyebrow">
-                  UN TRATO CERCANO. UN NUEVO COMIENZO.
-                </span>
-                <span className="art-monogram">
-                  M<span />C
-                </span>
-                <span className="art-signature">Marielys Carvajal</span>
-                <span className="eyebrow">BIENES & RAÍCES</span>
+            <figure className="about-portrait">
+              <div className="portrait-frame">
+                <Image
+                  src="/images/marielys-carvajal.webp"
+                  alt="Marielys Carvajal, agente inmobiliaria"
+                  width={1200}
+                  height={1200}
+                  sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1150px) 45vw, 540px"
+                />
               </div>
-              <span className="art-caption">
-                Tu tranquilidad, siempre primero.
-              </span>
-            </div>
+              <figcaption>
+                <strong>Marielys Carvajal</strong>
+                <span>Tu tranquilidad, siempre primero.</span>
+              </figcaption>
+            </figure>
             <div className="about-copy">
               <span className="eyebrow">MUCHO GUSTO, SOY MARIELYS</span>
               <h2>

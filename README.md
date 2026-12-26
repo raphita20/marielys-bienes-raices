@@ -38,7 +38,7 @@ npm run test:owner
 
 Se prueban acceso sin autorización, búsqueda y filtros, validación por pasos, borradores, carga/reducción de fotos, portada, publicación de demostración, ocultación, edición, eliminación, rechazo de archivos incompatibles y diseño a 320 px. Son pruebas de interfaz con el almacén aislado de demostración; la integración con Supabase/RLS necesita verificarse por separado con el proyecto real.
 
-**Pendiente del propietario:** proyecto Supabase, cuenta propietaria, número de WhatsApp, ciudad/país, moneda definitiva, fotos reales y publicación en Vercel. La ilustración de la sección de presentación es un monograma, no un retrato generado ni una persona sustituta. La imagen adjunta en el chat no está disponible como archivo en el repositorio: falta integrar el recorte del retrato cuando se tenga el archivo accesible. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
+**Pendiente del propietario:** número de WhatsApp, ciudad/país, moneda definitiva y fotografías de los inmuebles reales. La sección de presentación utiliza el retrato proporcionado por el propietario, optimizado a WebP en `public/images/marielys-carvajal.webp`, sin alterar sus rasgos. Se muestra con encuadre circular y tamaños adaptables mediante `next/image`. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
 
 ## Legibilidad
 

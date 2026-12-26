@@ -577,58 +577,45 @@ select optgroup {
   gap: 70px;
   align-items: center;
 }
-.about-art {
-  position: relative;
-  min-height: 480px;
-  padding: 26px;
-  background: linear-gradient(130deg, #f8ebe5, #e6c7bd);
-  border-radius: 150px 5px 5px 5px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-.art-frame {
-  border: 1px solid #ad895680;
+.about-portrait {
   width: 100%;
-  min-height: 390px;
-  padding: 45px 20px;
-  text-align: center;
-  border-radius: 120px 3px 3px 3px;
+  max-width: 540px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 20px;
+  gap: 24px;
 }
-.art-frame .eyebrow {
-  font-size: 14px;
-  letter-spacing: 0.03em;
+.portrait-frame {
+  width: 100%;
+  aspect-ratio: 1;
+  border: 5px solid var(--ivory);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--ivory);
+  box-shadow: 0 14px 40px #49302512;
 }
-.art-monogram {
-  font-family: var(--font);
-  font-size: 110px;
-  line-height: 1.4;
-  letter-spacing: -13px;
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.about-portrait figcaption {
   display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 6px;
+  text-align: center;
 }
-.art-monogram > span {
-  height: 140px;
-  background: var(--gold);
-  width: 1px;
-  margin: 0 10px 0 23px;
-}
-.art-signature {
-  font: 600 30px var(--font);
+.about-portrait figcaption strong {
+  font-size: 24px;
+  font-weight: 650;
   color: var(--wine);
 }
-.art-caption {
-  font-size: 15px;
+.about-portrait figcaption span {
+  font-size: 17px;
   color: var(--muted);
-  text-align: center;
-  margin-top: 18px;
 }
 .about-copy h2 {
   margin: 17px 0 22px;
@@ -1203,15 +1190,6 @@ select optgroup {
   .about-grid {
     gap: 40px;
   }
-  .art-signature {
-    font-size: 26px;
-  }
-  .art-frame {
-    padding-inline: 14px;
-  }
-  .art-monogram {
-    font-size: 90px;
-  }
   .property-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1425,23 +1403,9 @@ select optgroup {
     grid-template-columns: 1fr;
     gap: 35px;
   }
-  .about-art {
-    min-height: 360px;
-    max-width: 450px;
-    width: 100%;
-    margin: auto;
-  }
-  .art-frame {
-    min-height: 340px;
-  }
-  .art-monogram {
-    font-size: 90px;
-  }
-  .art-monogram > span {
-    height: 110px;
-  }
-  .art-signature {
-    font-size: 27px;
+  .about-portrait {
+    max-width: 420px;
+    gap: 20px;
   }
   .about-copy h2 {
     font-size: 38px;

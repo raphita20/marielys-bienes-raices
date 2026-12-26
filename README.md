@@ -15,6 +15,15 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 
 **Pendiente del propietario:** proyecto Supabase, cuenta propietaria, número de WhatsApp, ciudad/país, moneda definitiva, fotos reales y publicación en Vercel. La ilustración de la sección de presentación es un monograma, no un retrato generado ni una persona sustituta. La imagen adjunta en el chat no está disponible como archivo en el repositorio: falta integrar el recorte del retrato cuando se tenga el archivo accesible. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
 
+## Legibilidad
+
+- Fuente de sistema Segoe UI / Arial, sin descargas de fuentes externas.
+- Títulos sin cursivas, con peso medio/alto. Párrafos de 18 px; menús, filtros y formularios de 16 px; notas de al menos 14 px.
+- Texto principal `#242122`, secundario `#494144` y botones vino `#7E3547`. El dorado claro se reserva para decoración.
+- Contrastes calculados: principal sobre marfil 14,95:1; secundario sobre marfil 9,27:1 y sobre rosa 7,71:1; blanco sobre botón vino 8,44:1.
+- La tipografía no se reduce en móvil. Buscador en una columna en pantallas pequeñas y controles táctiles de al menos 44 px.
+- Revisión de la portada sin desbordamiento horizontal a 320, 390, 768 y 1280 px. La compilación de producción pasa. Esto no sustituye las pruebas con datos reales y la revisión de integración de Supabase.
+
 ## Desarrollo local
 
 Node.js 22.22 o posterior compatible con Next.js 16.

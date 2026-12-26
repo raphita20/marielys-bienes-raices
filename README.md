@@ -1,0 +1,88 @@
+# Marielys Carvajal · Bienes y Raíces
+
+Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supabase. Catálogo sin registro público, panel privado en `/admin`, fotos en Storage y autorización en PostgreSQL con RLS.
+
+## Estado
+
+- Diseño adaptable a móvil en marfil, rosa suave, carbón y dorado decorativo.
+- Monograma MC redibujado con tipografía y elementos vectoriales CSS.
+- Catálogo con ubicación, tipo y presupuesto con moneda explícita.
+- Consulta del inmueble con galería y WhatsApp configurable.
+- Panel: crear, editar, publicar/ocultar, cambiar estado y eliminar inmuebles.
+- Fotos: subir varias, ordenar, elegir portada y eliminar (20 por inmueble, 5 MB por archivo).
+- Sin datos inventados, usuarios de prueba ni credenciales incorporadas.
+- Sin conexión configurada muestra una página inicial, no una falsa conexión activa.
+
+**Pendiente del propietario:** proyecto Supabase, cuenta propietaria, número de WhatsApp, ciudad/país, moneda definitiva, fotos reales y publicación en Vercel. La ilustración de la sección de presentación es un monograma, no un retrato generado ni una persona sustituta. La imagen adjunta en el chat no está disponible como archivo en el repositorio: falta integrar el recorte del retrato cuando se tenga el archivo accesible. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
+
+## Desarrollo local
+
+Node.js 22.22 o posterior compatible con Next.js 16.
+
+```sh
+npm ci
+```
+
+Copiar `.env.example` a `.env.local` y completar los valores públicos del proyecto. Nunca usar una clave `service_role`/secret en variables `NEXT_PUBLIC_*` ni subir claves privadas a GitHub.
+
+```sh
+npm run dev
+```
+
+Abrir http://localhost:3000. Para verificar:
+
+```sh
+npm run typecheck
+npm run build
+npm audit
+```
+
+## Configurar Supabase
+
+1. Crear un proyecto Supabase nuevo.
+2. Ejecutar **una vez** `supabase/migrations/001_initial.sql` desde SQL Editor. Crea tablas, permisos y bucket. Si ya existe contenido en ese proyecto, revisar antes de ejecutar: no es una migración para aplicar sobre tablas existentes con el mismo nombre.
+3. En Authentication, desactivar **Allow new users to sign up**. El frontend no contiene registro, pero es necesario desactivarlo también en el servicio.
+4. Crear la cuenta propietaria desde Authentication > Users. No compartir su contraseña en el chat ni en el repositorio. Copiar su UUID.
+5. Ejecutar en SQL Editor, sustituyendo el UUID:
+
+```sql
+insert into public.site_owner (user_id) values ('UUID-REAL-DEL-PROPIETARIO');
+```
+
+Solo admite una propietaria. Cambios de propietario se realizan desde SQL Editor por el administrador del proyecto, no desde el navegador público.
+
+6. Completar `.env.local` con la URL y la clave **publishable** del proyecto (la clave `anon` heredada también funciona). La clave pública está diseñada para estar en el navegador: la protección real son las políticas RLS.
+7. Configurar `NEXT_PUBLIC_WHATSAPP_NUMBER` en formato internacional, solo dígitos y sin `+`. Sin un número válido no se inventa ningún contacto.
+8. Ingresar en `/admin` con la cuenta propietaria. Crear un borrador, guardar, subir fotos y después marcar publicar y guardar.
+
+### Almacenamiento y privacidad
+
+Las fotos del bucket `property-photos` son **públicas**, incluso si el anuncio está en borrador y alguien conserva su URL. Ocultar un anuncio lo retira del catálogo, pero no revoca los enlaces a sus imágenes. No subir documentos, contratos, cédulas, imágenes confidenciales ni archivos con datos sensibles. Eliminar una foto borra su objeto de Storage, aunque cachés ajenas pueden conservar copias temporalmente.
+
+Solamente la cuenta propietaria puede cargar/listar/borrar objetos del bucket. Las subidas se limitan a JPG, PNG y WebP con un límite de 5 MB a nivel de bucket y cliente. Los borradores no se pueden leer desde la API pública. Las validaciones de precio, tipo, estado y campos obligatorios también se aplican en SQL.
+
+Base de datos y Storage no comparten transacciones. Si falla una limpieza de archivos se informa en el panel para revisar Storage. Eliminar un inmueble primero lo oculta, después borra las fotos y finalmente el registro. Si falla un paso se puede reintentar; no se afirma que la operación terminó correctamente.
+
+## Publicación en Vercel
+
+1. Importar `raphita20/marielys-bienes-raices` desde Vercel.
+2. Añadir las tres variables de `.env.example` en el entorno correspondiente.
+3. Desplegar. Framework: Next.js. Configuración estándar, sin claves privilegiadas.
+4. Agregar el dominio elegido en Vercel y configurar Site URL en Supabase Authentication.
+5. Cada cambio enviado a la rama de producción genera un despliegue. Los cambios del catálogo se guardan directamente en Supabase y no necesitan nuevos commits.
+
+## Verificación antes del lanzamiento
+
+- [ ] Sesión anónima puede leer publicados, pero no borradores.
+- [ ] Sesión anónima no puede crear/editar/borrar inmuebles ni subir/borrar fotos.
+- [ ] Una cuenta autenticada no propietaria tampoco puede modificar datos ni leer borradores.
+- [ ] Propietaria puede crear borrador, subir fotos, ordenar, publicar, editar, ocultar y eliminar.
+- [ ] Un inmueble publicado requiere al menos una foto.
+- [ ] Subidas de más de 5 MB o tipos no permitidos se rechazan.
+- [ ] WhatsApp apunta al número confirmado, y el mensaje identifica el inmueble.
+- [ ] Probar móvil, navegación con teclado, errores de red y restauración de sesión.
+- [ ] Confirmar ciudad, país, moneda, condiciones de alquiler y textos de la marca.
+- [ ] Revisar aviso de privacidad aplicable al país y al contacto por WhatsApp antes de publicar.
+- [ ] Configurar copias de seguridad y revisar costos/límites de Supabase y Vercel.
+
+Las comprobaciones de integración con Supabase requieren un proyecto real configurado y no se deben dar por ejecutadas solo porque el frontend compile.

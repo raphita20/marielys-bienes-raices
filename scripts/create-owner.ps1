@@ -1,11 +1,16 @@
+param([string]$ProjectUrl = '')
+
 $ErrorActionPreference = 'Stop'
 
 Write-Host 'Crear acceso privado de Marielys (sin correo personal).'
 Write-Host 'Las contrasenas y claves se piden de forma privada y no se guardan en archivos.'
 
-$url = Read-Host 'Project URL de Supabase (https://...supabase.co)'
+$url = $ProjectUrl
+if ([string]::IsNullOrWhiteSpace($url)) {
+  $url = Read-Host 'Project URL de Supabase (https://...supabase.co)'
+}
 $secret = Read-Host 'Clave PRIVADA secret/service_role de Supabase (solo en esta ventana)' -AsSecureString
-$password = Read-Host 'Nueva contrasena para marielysc (minimo 12 caracteres)' -AsSecureString
+$password = Read-Host 'Nueva contrasena para marielysc (minimo 10 caracteres)' -AsSecureString
 $confirmation = Read-Host 'Repite la contrasena' -AsSecureString
 
 $plainPassword = [System.Net.NetworkCredential]::new('', $password).Password

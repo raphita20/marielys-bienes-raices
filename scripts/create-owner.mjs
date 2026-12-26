@@ -26,8 +26,8 @@ try {
   } catch {
     throw new SetupError("El nombre de usuario no es válido.");
   }
-  if (typeof options.password !== "string" || options.password.length < 12)
-    throw new SetupError("La contraseña debe tener al menos 12 caracteres.");
+  if (typeof options.password !== "string" || options.password.length < 10)
+    throw new SetupError("La contraseña debe tener al menos 10 caracteres.");
   if (typeof options.secretKey !== "string" || !options.secretKey.trim())
     throw new SetupError(
       "Falta la clave privada del proyecto. No uses la clave publishable.",

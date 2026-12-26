@@ -37,6 +37,7 @@ alter table public.properties enable row level security;
 revoke all on public.properties from anon, authenticated;
 grant select on public.properties to anon, authenticated;
 grant insert, update, delete on public.properties to authenticated;
+grant select, insert, update, delete on public.site_owner, public.properties to service_role;
 
 create policy "Public reads published properties" on public.properties
 for select to anon, authenticated using (published or (select public.is_site_owner()));

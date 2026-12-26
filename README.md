@@ -95,6 +95,7 @@ Fuentes: [Chrome: exclusión de Auto Dark Theme](https://developer.chrome.com/bl
 
 1. Crear un proyecto Supabase nuevo.
 2. Ejecutar **una vez** `supabase/migrations/001_initial.sql` desde SQL Editor. Crea tablas, permisos y bucket. Si ya existe contenido en ese proyecto, revisar antes de ejecutar: no es una migración para aplicar sobre tablas existentes con el mismo nombre.
+   Si el esquema ya se creó con la versión anterior del script y se desactivaron los permisos automáticos al crear el proyecto, aplicar `supabase/migrations/002_service_role_permissions.sql`. Añade permisos administrativos únicamente a `service_role`; no da acceso adicional a visitantes ni a otras cuentas.
 3. En Authentication, desactivar **Allow new users to sign up**. El frontend no contiene registro, pero es necesario desactivarlo también en el servicio.
 4. Crear la cuenta **sin correo personal** desde una computadora de confianza, con Node.js instalado y las dependencias del proyecto disponibles:
 
@@ -102,7 +103,7 @@ Fuentes: [Chrome: exclusión de Auto Dark Theme](https://developer.chrome.com/bl
 powershell -ExecutionPolicy Bypass -File .\scripts\create-owner.ps1
 ```
 
-El asistente solicita la Project URL, la clave privada `secret`/`service_role` y la contraseña de `marielysc` dos veces. Los campos privados están ocultos, se envían por stdin a la API oficial de administración y no se guardan en archivos, argumentos de procesos, Git ni el frontend. La contraseña debe tener al menos 12 caracteres y cumplir las reglas adicionales configuradas en Supabase. La clave privada se utiliza **solo para esta operación administrativa**, nunca como variable `NEXT_PUBLIC_*` ni en el chat.
+El asistente solicita la Project URL, la clave privada `secret`/`service_role` y la contraseña de `marielysc` dos veces. Los campos privados están ocultos, se envían por stdin a la API oficial de administración y no se guardan en archivos, argumentos de procesos, Git ni el frontend. La contraseña debe tener al menos 10 caracteres y cumplir las reglas adicionales configuradas en Supabase. La clave privada se utiliza **solo para esta operación administrativa**, nunca como variable `NEXT_PUBLIC_*` ni en el chat.
 
 5. El asistente crea la cuenta mediante `auth.admin.createUser` y la asigna a `site_owner`. No hace falta insertar UUID manualmente. Si ya existe una propietaria, se detiene sin reemplazarla ni cambiar contraseñas. Si una operación queda incompleta, muestra que hace falta revisar el estado antes de repetirla.
 
@@ -113,6 +114,14 @@ El asistente solicita la Project URL, la clave privada `secret`/`service_role` y
 8. Ingresar en `/admin` con **`marielysc` y su contraseña**. Completar los pasos del inmueble, subir fotos y revisar antes de publicar.
 
 Para verificar normalización y validación del nombre de usuario: `npm run test:identity`. La creación real de la cuenta requiere el proyecto Supabase y una clave administrativa introducida de forma privada; no se debe dar por ejecutada al compilar o al probar la demostración.
+
+### Recuperación privada y comprobación de un acceso existente
+
+`scripts/repair-owner-private.mjs` permite reparar exclusivamente la cuenta propietaria existente mediante la API oficial, después de autorizar la CLI de Supabase. Requiere las variables locales `OWNER_PROJECT_REF`, `OWNER_USER_ID`, `OWNER_PUBLIC_KEY`, `OWNER_REPAIR_REPORT` y, opcionalmente, `OWNER_REPAIR_SCREENSHOT`. Las claves administrativas se obtienen desde la sesión CLI y se mantienen en memoria, nunca en el frontend ni en el repositorio.
+
+Antes de permitir cambios comprueba que el UUID, identificador de autenticación y registro de `site_owner` corresponden a la misma cuenta. Abre en el navegador un formulario local de un solo uso, limitado a `127.0.0.1`, con ruta aleatoria, validación de origen/Host, CSP y sin caché. La contraseña nueva se escribe únicamente allí; no se guarda en el informe ni en archivos ni se imprime en consola. No reutilizar contraseñas compartidas en conversaciones.
+
+Tras actualizar la contraseña, comprueba un inicio de sesión real con la clave pública, el RPC `is_site_owner`, la lectura autorizada del catálogo y un inicio de sesión por el formulario de producción hasta llegar a “Mis inmuebles”. Solo entonces emite un informe de éxito. Conserva el UUID, inmuebles y fotos. El formulario caduca después de 15 minutos y se cierra tras una comprobación exitosa. No sustituye la política de contraseñas del proyecto ni supone que una contraseña exista solo porque el registro de usuario tenga un hash.
 
 ### Almacenamiento y privacidad
 

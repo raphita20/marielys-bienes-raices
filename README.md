@@ -15,14 +15,14 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 
 ## Panel de Marielys: pensado para el teléfono
 
-- `/admin`: acceso privado con correo y contraseña, botón para mostrar/ocultar la contraseña y campos de al menos 16 px. Sin Supabase configurado, el acceso queda deshabilitado con una explicación, nunca se simula un inicio de sesión.
+- `/admin`: acceso privado con **usuario `marielysc` y contraseña**, sin pedir correo personal ni verificaciones por email. Botón para mostrar/ocultar la contraseña y campos de al menos 16 px. Sin Supabase configurado, el acceso queda deshabilitado con una explicación, nunca se simula un inicio de sesión.
 - Vista de inmuebles con tarjetas, búsqueda, filtros, estados, borradores y acciones de edición/ocultación/eliminación. Eliminar requiere confirmación.
 - Publicación guiada en cuatro pasos: inmueble; ubicación/precio/características; fotos; revisión. Se conservan los campos del esquema original, sin necesidad de otra migración. Parqueos, amueblado, mascotas, servicios, depósito y requisitos se incluyen en la descripción, con una guía de escritura opcional.
 - Al crear un inmueble se guarda un borrador antes de cargar fotos. Los cambios de texto de anuncios existentes se guardan al terminar; las fotos se guardan inmediatamente. El panel explica esta diferencia.
 - Galería múltiple o cámara (según soporte y permisos del teléfono), selección de portada y botones para ordenar sin arrastrar.
 - Optimización local de fotos: originales de hasta 25 MB se convierten secuencialmente a JPG, lado mayor máximo 1920 px y archivo final de hasta 5 MB. Se elimina metadata EXIF al recodificar. HEIC/HEIF solo puede convertirse si el navegador es capaz de decodificarlo; en caso contrario se muestra cómo usar JPG.
 - Botonera persistente al pie con zona segura del dispositivo, textos legibles y paleta clara independiente de la preferencia oscura.
-- La recuperación de contraseña se gestiona por el administrador; todavía no existe un flujo de recuperación autónoma por correo.
+- La recuperación de contraseña se gestiona por el administrador mediante la API administrativa de Supabase; no depende de un buzón de correo.
 
 ### Demostración sin datos reales
 
@@ -96,18 +96,23 @@ Fuentes: [Chrome: exclusión de Auto Dark Theme](https://developer.chrome.com/bl
 1. Crear un proyecto Supabase nuevo.
 2. Ejecutar **una vez** `supabase/migrations/001_initial.sql` desde SQL Editor. Crea tablas, permisos y bucket. Si ya existe contenido en ese proyecto, revisar antes de ejecutar: no es una migración para aplicar sobre tablas existentes con el mismo nombre.
 3. En Authentication, desactivar **Allow new users to sign up**. El frontend no contiene registro, pero es necesario desactivarlo también en el servicio.
-4. Crear la cuenta propietaria desde Authentication > Users. No compartir su contraseña en el chat ni en el repositorio. Copiar su UUID.
-5. Ejecutar en SQL Editor, sustituyendo el UUID:
+4. Crear la cuenta **sin correo personal** desde una computadora de confianza, con Node.js instalado y las dependencias del proyecto disponibles:
 
-```sql
-insert into public.site_owner (user_id) values ('UUID-REAL-DEL-PROPIETARIO');
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\create-owner.ps1
 ```
 
-Solo admite una propietaria. Cambios de propietario se realizan desde SQL Editor por el administrador del proyecto, no desde el navegador público.
+El asistente solicita la Project URL, la clave privada `secret`/`service_role` y la contraseña de `marielysc` dos veces. Los campos privados están ocultos, se envían por stdin a la API oficial de administración y no se guardan en archivos, argumentos de procesos, Git ni el frontend. La contraseña debe tener al menos 12 caracteres y cumplir las reglas adicionales configuradas en Supabase. La clave privada se utiliza **solo para esta operación administrativa**, nunca como variable `NEXT_PUBLIC_*` ni en el chat.
+
+5. El asistente crea la cuenta mediante `auth.admin.createUser` y la asigna a `site_owner`. No hace falta insertar UUID manualmente. Si ya existe una propietaria, se detiene sin reemplazarla ni cambiar contraseñas. Si una operación queda incompleta, muestra que hace falta revisar el estado antes de repetirla.
+
+**Detalle técnico:** Supabase Auth requiere un identificador con formato email para su API de contraseña. `owner-identity.mjs` convierte el nombre de usuario a un alias interno bajo el dominio reservado `.invalid`, no a un correo real. La cuenta se crea confirmada desde la API administrativa: Marielys nunca necesita aportar un correo, tener un buzón ni confirmar mensajes. No se insertan contraseñas ni registros manualmente en las tablas internas `auth.users`/`auth.identities`. La autorización sigue dependiendo del UUID de `site_owner`, no de metadatos modificables del usuario. Una cuenta creada anteriormente con otro identificador debe migrarse por la API administrativa conservando su UUID; el asistente no la modifica automáticamente.
 
 6. Completar `.env.local` con la URL y la clave **publishable** del proyecto (la clave `anon` heredada también funciona). La clave pública está diseñada para estar en el navegador: la protección real son las políticas RLS.
 7. Configurar `NEXT_PUBLIC_WHATSAPP_NUMBER` en formato internacional, solo dígitos y sin `+`. Sin un número válido no se inventa ningún contacto.
-8. Ingresar en `/admin` con la cuenta propietaria. Crear un borrador, guardar, subir fotos y después marcar publicar y guardar.
+8. Ingresar en `/admin` con **`marielysc` y su contraseña**. Completar los pasos del inmueble, subir fotos y revisar antes de publicar.
+
+Para verificar normalización y validación del nombre de usuario: `npm run test:identity`. La creación real de la cuenta requiere el proyecto Supabase y una clave administrativa introducida de forma privada; no se debe dar por ejecutada al compilar o al probar la demostración.
 
 ### Almacenamiento y privacidad
 

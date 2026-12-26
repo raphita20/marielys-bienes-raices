@@ -16,6 +16,10 @@ import { Brand } from "./brand";
 import { OwnerWorkspace } from "./owner-workspace";
 import { configured, getSupabase } from "@/lib/supabase";
 import { createOwnerStore } from "@/lib/owner-store";
+import {
+  DEFAULT_OWNER_USERNAME,
+  ownerAuthIdentifier,
+} from "@/lib/owner-identity.mjs";
 import "./owner.css";
 
 const db = configured ? getSupabase() : null;
@@ -26,7 +30,7 @@ export function Dashboard() {
   const [authorized, setAuthorized] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [email, setEmail] = useState("");
+  const [username, setUsername] = useState(DEFAULT_OWNER_USERNAME);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
@@ -75,12 +79,12 @@ export function Dashboard() {
     setMessage("");
     try {
       const { error } = await db.auth.signInWithPassword({
-        email: email.trim(),
+        email: ownerAuthIdentifier(username),
         password,
       });
       if (error) {
         setMessage(
-          "No pudimos ingresar. Revisa tu correo y contraseña e inténtalo otra vez.",
+          "No pudimos ingresar. Revisa tu usuario y contraseña e inténtalo otra vez.",
         );
         return;
       }
@@ -178,17 +182,21 @@ export function Dashboard() {
           ) : (
             <form onSubmit={login} className="owner-login-form">
               <label className="form-field">
-                Tu correo electrónico
+                Tu usuario
                 <input
-                  type="email"
-                  inputMode="email"
+                  type="text"
                   autoComplete="username"
                   autoCapitalize="none"
+                  autoCorrect="off"
                   spellCheck={false}
-                  placeholder="tu@correo.com"
+                  placeholder="marielysc"
+                  minLength={3}
+                  maxLength={32}
+                  pattern="[a-zA-Z][a-zA-Z0-9_]{2,31}"
+                  title="De 3 a 32 caracteres: letras, números o guion bajo, comenzando con una letra."
                   required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  value={username}
+                  onChange={(e) => setUsername(e.target.value)}
                   disabled={busy || !configured}
                 />
               </label>

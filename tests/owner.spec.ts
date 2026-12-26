@@ -50,6 +50,14 @@ test("shows a readable private login without granting demo access to real record
   await expect(
     page.getByRole("button", { name: "Entrar a mis inmuebles" }),
   ).toBeVisible();
+  await expect(page.getByLabel("Tu usuario", { exact: true })).toHaveValue(
+    "marielysc",
+  );
+  await expect(page.getByLabel("Tu usuario", { exact: true })).toHaveAttribute(
+    "type",
+    "text",
+  );
+  await expect(page.locator('input[type="email"]')).toHaveCount(0);
   const input = page.getByLabel("Tu contraseña", { exact: true });
   await expect(input).toHaveAttribute("type", "password");
   await page.getByRole("button", { name: "Mostrar contraseña" }).click();

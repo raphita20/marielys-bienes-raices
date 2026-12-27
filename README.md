@@ -64,7 +64,9 @@ npm run test:owner
 
 Se prueban acceso sin autorización, búsqueda y filtros, validación por pasos, borradores, carga/reducción de fotos, portada, publicación de demostración, ocultación, edición, eliminación, rechazo de archivos incompatibles y diseño a 320 px. Son pruebas de interfaz con el almacén aislado de demostración; la integración con Supabase/RLS necesita verificarse por separado con el proyecto real.
 
-**Contacto confirmado:** WhatsApp +593 98 690 2559 y TikTok @bienesraicesmarielys. La moneda se indica en cada publicación. La sección de presentación utiliza el retrato proporcionado por el propietario, optimizado a WebP en `public/images/marielys-carvajal.webp`, sin alterar sus rasgos. Se muestra con encuadre circular y tamaños adaptables mediante `next/image`. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
+**Contacto confirmado:** WhatsApp +593 98 690 2559 y TikTok @bienesraicesmarielys. La moneda se indica en cada publicación. La sección de presentación utiliza el retrato proporcionado por el propietario, optimizado a WebP en `public/images/marielys-carvajal.webp`, sin alterar sus rasgos. Se muestra con encuadre circular y tamaños adaptables mediante `next/image`. La portada usa la foto proporcionada `foto-mc-mostrando.jpeg`, optimizada sin recorte ni metadatos en `public/images/marielys-mostrando-propiedad.webp`. Conserva la proporción completa para mostrar rostro, mano y vivienda. La tarjeta «Un lugar para ti / El comienzo de algo bonito» queda debajo de la imagen para no taparla; ya no se muestra el aviso de imagen de inspiración.
+
+Los enlaces al panel privado no se publican en inicio, ventas, alquileres, privacidad ni fichas de inmuebles. `/admin` y el acceso directo de administración siguen funcionando; retirar un enlace no sustituye la autenticación y los permisos existentes. Verificación: `npx playwright test tests/hero-and-navigation.spec.ts`.
 
 ## Legibilidad
 

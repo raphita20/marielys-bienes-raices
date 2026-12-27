@@ -39,8 +39,6 @@ import {
 } from "@/lib/property-operations.mjs";
 import { OwnerInquiry } from "./owner-inquiry";
 
-const decorativeHouse =
-  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85";
 export function Catalog({
   properties,
   configured,
@@ -160,27 +158,24 @@ export function Catalog({
                 </span>
               </div>
             </div>
-            <div className="hero-visual">
-              <img
-                src={decorativeHouse}
-                alt="Sala luminosa de inspiración con tonos neutros"
-                fetchPriority="high"
+            <figure className="hero-visual">
+              <Image
+                src="/images/marielys-mostrando-propiedad.webp"
+                alt="Marielys Carvajal presentando una propiedad"
+                width={1086}
+                height={1448}
+                sizes="(max-width: 480px) calc(100vw - 36px), (max-width: 760px) 430px, (max-width: 1150px) 42vw, 430px"
+                preload
               />
-              <span className="image-caption">
-                Imagen de inspiración · no corresponde a un anuncio
-              </span>
-              <div className="hero-label">
+              <figcaption className="hero-label">
                 <span className="round-icon">
                   <Sparkles size={22} />
                 </span>
                 <div>
                   Un lugar para ti.<small>El comienzo de algo bonito.</small>
                 </div>
-              </div>
-              <span className="vertical-note">
-                MARIELYS CARVAJAL · BIENES & RAÍCES
-              </span>
-            </div>
+              </figcaption>
+            </figure>
           </section>
         )}
         <section
@@ -582,7 +577,6 @@ export function Catalog({
           </span>
           <div className="footer-legal">
             <Link href="/privacidad">Aviso de privacidad</Link>
-            <Link href="/admin">Acceso privado</Link>
           </div>
         </div>
       </footer>

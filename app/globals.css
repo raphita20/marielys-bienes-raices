@@ -422,22 +422,23 @@ em {
 }
 .hero-visual {
   position: relative;
-  height: 520px;
-  margin-right: 20px;
+  width: 100%;
+  max-width: 430px;
+  margin: 0;
+  justify-self: end;
 }
 .hero-visual > img {
-  height: calc(100% - 56px);
+  display: block;
+  height: auto;
   width: 100%;
-  object-fit: cover;
-  border-radius: 170px 8px 8px 8px;
+  object-fit: contain;
+  border-radius: 110px 8px 8px 8px;
   object-position: center;
 }
 .hero-label {
-  position: absolute;
-  bottom: 86px;
-  left: -29px;
+  position: static;
+  margin-top: 16px;
   background: #fffaf4;
-  backdrop-filter: blur(8px);
   box-shadow: 0 12px 40px #3020140d;
   border: 1px solid #fff;
   padding: 17px 25px;
@@ -448,7 +449,10 @@ em {
   font-family: var(--serif);
   font-size: 22px;
   font-weight: 600;
-  max-width: calc(100% + 20px);
+  max-width: 100%;
+}
+.hero-label > div {
+  min-width: 0;
 }
 .hero-label small {
   display: block;
@@ -460,13 +464,6 @@ em {
 }
 .vertical-note {
   display: none;
-}
-.image-caption {
-  display: block;
-  color: var(--muted);
-  padding-top: 10px;
-  font-size: 14px;
-  line-height: 1.5;
 }
 .search-panel {
   position: relative;
@@ -1419,9 +1416,6 @@ select optgroup {
     gap: 65px;
     padding-top: 65px;
   }
-  .hero-visual {
-    height: 560px;
-  }
   .hero h1 {
     font-size: 71px;
   }
@@ -1474,9 +1468,6 @@ select optgroup {
   }
   .hero h1 {
     font-size: 48px;
-  }
-  .hero-visual {
-    height: 520px;
   }
   .hero-label {
     padding: 16px;
@@ -1594,16 +1585,13 @@ select optgroup {
     margin-top: 22px;
   }
   .hero-visual {
-    height: 420px;
-    margin-left: 22px;
-    margin-right: 20px;
+    margin: 0;
+    justify-self: center;
   }
   .hero-visual > img {
-    border-top-left-radius: 115px;
+    border-top-left-radius: 85px;
   }
   .hero-label {
-    bottom: 86px;
-    left: -20px;
     font-size: 20px;
     padding: 13px 18px;
   }
@@ -1817,10 +1805,6 @@ select optgroup {
   .hero .eyebrow {
     font-size: 14px;
     letter-spacing: 0.04em;
-  }
-  .hero-visual {
-    height: 370px;
-    margin-right: 0;
   }
   .property-grid {
     grid-template-columns: 1fr;

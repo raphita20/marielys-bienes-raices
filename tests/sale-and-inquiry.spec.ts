@@ -164,7 +164,10 @@ test("privacy describes Marielys and actual practices, not the example business"
   expect(text).not.toMatch(
     /Supabase|Vercel|Unsplash|Google Analytics|píxeles de Meta|almacenamiento local|autenticación/,
   );
-  expect(text).not.toMatch(/Angie|AS Construcciones|angiesantos|@gmail/);
+  expect(text).not.toMatch(/Angie|AS Construcciones|angiesantos/);
+  const emailLinks = page.locator('a[href="mailto:marielysc20@gmail.com"]');
+  await expect(emailLinks).toHaveCount(2);
+  await expect(emailLinks.first()).toHaveText("marielysc20@gmail.com");
   await page.setViewportSize({ width: 320, height: 900 });
   expect(
     await page.evaluate(

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Brand } from "@/components/brand";
-import { CONTACT_PHONE, SITE_URL } from "@/lib/site";
+import { CONTACT_PHONE, PRIVACY_EMAIL, SITE_URL } from "@/lib/site";
 import { whatsapp } from "@/lib/supabase";
 import { PRIVACY_VERSION } from "@/lib/owner-inquiry.mjs";
 
@@ -49,8 +49,8 @@ export default function PrivacyPage() {
             consulta sobre privacidad, escribe por WhatsApp al{" "}
             <a href={contact ?? "#derechos"} target="_blank" rel="noreferrer">
               {CONTACT_PHONE}
-            </a>
-            .
+            </a>{" "}
+            o al correo <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.
           </p>
         </section>
         <section>
@@ -135,11 +135,12 @@ export default function PrivacyPage() {
             automáticos.
           </p>
           <p>
-            Escribe al WhatsApp {CONTACT_PHONE} y cuéntanos qué necesitas. Tu
-            solicitud es gratuita y se atenderá dentro del plazo previsto para
-            cada derecho. Solo se pedirá verificar tu identidad cuando sea
-            necesario. El contacto directo con Marielys no limita tu derecho a
-            presentar una reclamación mediante el{" "}
+            Escribe al WhatsApp {CONTACT_PHONE} o al correo{" "}
+            <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a> y cuéntanos
+            qué necesitas. Tu solicitud es gratuita y se atenderá dentro del
+            plazo previsto para cada derecho. Solo se pedirá verificar tu
+            identidad cuando sea necesario. El contacto directo con Marielys no
+            limita tu derecho a presentar una reclamación mediante el{" "}
             <a
               href="https://servicios.spdp.gob.ec/solicitud"
               target="_blank"

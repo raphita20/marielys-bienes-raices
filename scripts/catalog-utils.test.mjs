@@ -27,7 +27,7 @@ test("requested categories include land and preserve legacy apartments", () => {
       neighborhood: "Centro",
       bedrooms: 1,
     }),
-    "Departamento de 1 habitación en Centro",
+    "Departamento de 1 habitación en alquiler en Centro",
   );
 });
 
@@ -64,7 +64,10 @@ test("singular labels and descriptive titles preserve owner data", () => {
     neighborhood: "Centro",
     bedrooms: 1,
   };
-  assert.equal(propertyTitle(property), "Casa de 1 habitación en Centro");
+  assert.equal(
+    propertyTitle(property),
+    "Casa de 1 habitación en alquiler en Centro",
+  );
   assert.equal(property.title, "Casa");
   assert.equal(
     propertyTitle({ ...property, title: "Casa junto al parque" }),

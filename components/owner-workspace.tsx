@@ -24,6 +24,7 @@ import { PropertyEditor } from "./property-editor";
 import { money, type Property } from "@/lib/supabase";
 import type { OwnerStore } from "@/lib/owner-store";
 import { countLabel } from "@/lib/catalog-utils.mjs";
+import { propertyOperation, priceSuffix } from "@/lib/property-operations.mjs";
 
 export const emptyProperty = (): Property => ({
   id: crypto.randomUUID(),
@@ -32,6 +33,7 @@ export const emptyProperty = (): Property => ({
   city: "",
   neighborhood: "",
   type: "Departamento",
+  operation: "Alquiler",
   price: 0,
   currency: "USD",
   bedrooms: 0,
@@ -102,7 +104,10 @@ export function OwnerWorkspace({
           (filter === "Todos" ||
             (filter === "Publicados" && p.published) ||
             (filter === "Borradores" && !p.published) ||
-            (filter === "Alquilados" && p.status === "Alquilado"))
+            (filter === "Alquilados" && p.status === "Alquilado") ||
+            (filter === "Vendidos" && p.status === "Vendido") ||
+            (filter === "Ventas" && propertyOperation(p) === "Venta") ||
+            (filter === "Alquileres" && propertyOperation(p) === "Alquiler"))
         );
       }),
     [properties, query, filter],
@@ -233,7 +238,7 @@ export function OwnerWorkspace({
                 </span>
                 <h1>Hola, Marielys.</h1>
                 <p>
-                  Tu próximo alquiler comienza aquí.
+                  Tu próxima venta o alquiler comienza aquí.
                   <br className="owner-mobile-break" /> Vamos a darle un lugar
                   en tu catálogo.
                 </p>
@@ -297,19 +302,25 @@ export function OwnerWorkspace({
                 />
               </label>
               <div className="owner-filters" aria-label="Filtrar mis inmuebles">
-                {["Todos", "Publicados", "Borradores", "Alquilados"].map(
-                  (value) => (
-                    <button
-                      type="button"
-                      key={value}
-                      className={`chip ${filter === value ? "active" : ""}`}
-                      aria-pressed={filter === value}
-                      onClick={() => setFilter(value)}
-                    >
-                      {value}
-                    </button>
-                  ),
-                )}
+                {[
+                  "Todos",
+                  "Ventas",
+                  "Alquileres",
+                  "Publicados",
+                  "Borradores",
+                  "Alquilados",
+                  "Vendidos",
+                ].map((value) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className={`chip ${filter === value ? "active" : ""}`}
+                    aria-pressed={filter === value}
+                    onClick={() => setFilter(value)}
+                  >
+                    {value}
+                  </button>
+                ))}
               </div>
               {message && (
                 <p className="owner-feedback" role="status">
@@ -402,18 +413,26 @@ export function OwnerWorkspace({
                           {p.city}
                         </p>
                         <h3>{p.title}</h3>
+                        <span className="owner-operation-label">
+                          {propertyOperation(p)}
+                        </span>
                         <p className="owner-card-price">
-                          {money(p.price, p.currency)} <span>/ mes</span>
+                          {money(p.price, p.currency)}{" "}
+                          <span>{priceSuffix(p)}</span>
                         </p>
                         <div className="owner-card-features">
-                          <span>
-                            <BedDouble size={17} />
-                            {p.bedrooms} hab.
-                          </span>
-                          <span>
-                            <Bath size={17} />
-                            {countLabel(p.bathrooms, "baño", "baños")}
-                          </span>
+                          {p.type !== "Terreno" && (
+                            <>
+                              <span>
+                                <BedDouble size={17} />
+                                {p.bedrooms} hab.
+                              </span>
+                              <span>
+                                <Bath size={17} />
+                                {countLabel(p.bathrooms, "baño", "baños")}
+                              </span>
+                            </>
+                          )}
                           <span>
                             <Square size={17} />
                             {p.area} m²

@@ -157,6 +157,176 @@ em {
   font-size: 16px;
   font-weight: 600;
 }
+.catalog-intro {
+  padding-top: 52px;
+  padding-bottom: 32px;
+  max-width: 900px;
+}
+.catalog-intro h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 18px 0;
+}
+.catalog-intro p {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.operation-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  margin-bottom: 28px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  max-width: 500px;
+}
+.operation-tabs a {
+  flex: 1;
+  text-align: center;
+  padding: 16px;
+  font-size: 19px;
+  font-weight: 700;
+  border-radius: 7px;
+  color: var(--wine);
+}
+.operation-tabs a.active {
+  background: var(--wine);
+  color: #fff;
+}
+.operation-tabs a:focus-visible {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+.property-operation {
+  display: block;
+  font-weight: 600;
+  color: var(--wine);
+  font-size: 16px;
+  margin: 12px 0;
+}
+.owner-inquiry {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 55px;
+  border-top: 1px solid var(--line);
+  align-items: start;
+  scroll-margin-top: 30px;
+}
+.inquiry-copy h2 {
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.25;
+  margin: 20px 0;
+}
+.inquiry-copy p {
+  font-size: 18px;
+  line-height: 1.85;
+  margin-bottom: 18px;
+  color: var(--muted);
+}
+.inquiry-form {
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  min-width: 0;
+}
+.inquiry-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 18px;
+}
+.inquiry-fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  min-width: 0;
+}
+.inquiry-fields input,
+.inquiry-fields select,
+.inquiry-fields textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  background: #fff;
+  color: var(--ink);
+}
+.inquiry-fields textarea {
+  resize: vertical;
+  line-height: 1.6;
+}
+.inquiry-fields small,
+.inquiry-form .inquiry-note,
+.inquiry-copy .inquiry-note {
+  font-size: 15px;
+  line-height: 1.75;
+  font-weight: 400;
+  color: var(--muted);
+}
+.inquiry-wide {
+  grid-column: 1 / -1;
+}
+.inquiry-consent {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin: 24px 0 16px;
+  font-size: 16px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+.inquiry-consent input {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  margin-top: 4px;
+  accent-color: var(--wine);
+}
+.inquiry-form a {
+  color: var(--wine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.inquiry-form .button {
+  width: 100%;
+  margin-top: 18px;
+}
+.inquiry-error {
+  color: #9b263b;
+  margin-top: 18px;
+  line-height: 1.7;
+}
+.inquiry-result {
+  margin-top: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1000px) {
+  .owner-inquiry {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+}
+@media (max-width: 600px) {
+  .inquiry-fields {
+    grid-template-columns: 1fr;
+  }
+  .inquiry-form {
+    padding: 22px 18px;
+  }
+  .operation-tabs a {
+    padding: 15px 10px;
+  }
+}
 .nav > a:not(.button):hover,
 .footer a:hover {
   color: var(--wine);

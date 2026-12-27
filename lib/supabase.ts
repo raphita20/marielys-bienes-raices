@@ -27,12 +27,13 @@ export type Property = {
   neighborhood: string;
   type:
     "Departamento" | "Casa" | "Local" | "Oficina" | "Terreno" | "Apartamento";
+  operation: "Alquiler" | "Venta";
   price: number;
   currency: "USD" | "DOP";
   bedrooms: number;
   bathrooms: number;
   area: number;
-  status: "Disponible" | "Reservado" | "Alquilado";
+  status: "Disponible" | "Reservado" | "Alquilado" | "Vendido";
   published: boolean;
   photos: string[];
   created_at?: string;

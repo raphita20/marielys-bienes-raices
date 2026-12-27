@@ -1,6 +1,6 @@
 # Marielys Carvajal · Bienes y Raíces
 
-Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supabase. Catálogo sin registro público, panel privado en `/admin`, fotos en Storage y autorización en PostgreSQL con RLS.
+Web de venta y alquiler de inmuebles administrada por Marielys Carvajal. Next.js, React, TypeScript y Supabase. Catálogo sin registro público, una única cuenta propietaria del panel privado en `/admin`, fotos en Storage y autorización en PostgreSQL con RLS.
 
 ## Estado
 
@@ -15,6 +15,16 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 - Sin conexión configurada muestra una página inicial, no una falsa conexión activa.
 
 ## Panel de Marielys: pensado para el teléfono
+
+### Ventas, alquileres y solicitudes de propietarios
+
+- Secciones públicas `/ventas` y `/alquileres`, enlazadas desde el menú y las pestañas del catálogo. Inicio conserva el catálogo de alquileres existente. Ambos muestran únicamente inmuebles publicados de la operación elegida; ventas vacías no se rellenan con anuncios ficticios.
+- Al agregar o editar, elegir **Vender** o **Alquilar** en el primer paso. Venta usa precio total y estado **Vendido**; alquiler usa precio mensual y estado **Alquilado**. Disponible y Reservado sirven para ambos. Cambiar la operación de un anuncio cerrado restablece Disponible en el borrador del editor; se guarda únicamente al confirmar los cambios.
+- La operación se muestra en tarjetas y revisión. Filtros independientes en el panel para Ventas, Alquileres y estados. Cualquier tipo puede venderse o alquilarse; los terrenos no muestran habitaciones ni baños.
+- Aplicar `supabase/migrations/004_sale_and_rent.sql` después de las anteriores: añade `operation` con valor inicial Alquiler y validaciones de operación/estado. Conserva precios, textos, fotos, publicaciones y RLS de los registros existentes; no ejecutar de nuevo una migración ya aplicada.
+- Formulario **Vende o alquila tu propiedad con Marielys**, en `#propietarios`: nombre, teléfono, intención y ubicación; características/precio/superficie opcionales. Solo prepara un mensaje a WhatsApp con los datos proporcionados. Requiere consentimiento no premarcado y no guarda solicitudes en Supabase, cookies ni almacenamiento local. El visitante debe enviar el mensaje dentro de WhatsApp; abrir la aplicación no confirma entrega. No crea cuentas ni publica anuncios.
+- Política en `/privacidad`: responsable Marielys Carvajal, Portoviejo, Manabí, Ecuador, contacto exclusivamente por WhatsApp. Describe finalidad, base legal, proveedores, transferencias, conservación, derechos y almacenamiento real. No incorpora Google Analytics, píxeles de Meta ni banner de cookies ficticio. Revisar legalmente si cambian la actividad o las prácticas de tratamiento.
+- Verificación: `npm run test:catalog`; `npx playwright test tests/sale-and-inquiry.spec.ts`. `npm run test:sales-fixture` comprueba tarjetas, detalle, metadatos e imagen social de una venta con Supabase simulado **solo en el servidor de pruebas local**; no escribe en la base real ni despliega registros ficticios. Requiere compilar con las variables públicas configuradas. No utilizar `MARIELYS_SALES_FIXTURE` ni su precarga `NODE_OPTIONS` en producción.
 
 - `/admin`: acceso privado con **usuario `marielysc` y contraseña**, sin pedir correo personal ni verificaciones por email. Botón para mostrar/ocultar la contraseña y campos de al menos 16 px. Sin Supabase configurado, el acceso queda deshabilitado con una explicación, nunca se simula un inicio de sesión.
 - Vista de inmuebles con tarjetas, búsqueda, filtros, estados, borradores y acciones de edición/ocultación/eliminación. Eliminar requiere confirmación.

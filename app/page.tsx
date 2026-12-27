@@ -1,5 +1,4 @@
-import { Catalog } from "@/components/catalog";
-import { configured, getSupabase, type Property } from "@/lib/supabase";
+import { PublicCatalog } from "@/components/public-catalog";
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/json-ld";
 import { SITE_NAME, SITE_URL, TIKTOK_URL, WHATSAPP_NUMBER } from "@/lib/site";
@@ -7,27 +6,12 @@ import { SITE_NAME, SITE_URL, TIKTOK_URL, WHATSAPP_NUMBER } from "@/lib/site";
 export const metadata: Metadata = {
   title: { absolute: "Marielys Carvajal | Bienes & Raíces" },
   description:
-    "Casas y departamentos en alquiler en Portoviejo. Consulta fotos, precios y características, y recibe atención directa de Marielys Carvajal por WhatsApp.",
+    "Venta y alquiler de departamentos, casas, locales, oficinas y terrenos en Portoviejo. Atención directa de Marielys Carvajal por WhatsApp.",
   alternates: { canonical: SITE_URL },
 };
 
 export const dynamic = "force-dynamic";
 export default async function Home() {
-  let properties: Property[] = [];
-  let failed = false;
-  if (configured) {
-    try {
-      const { data, error } = await getSupabase()
-        .from("properties")
-        .select("*")
-        .eq("published", true)
-        .order("created_at", { ascending: false });
-      if (error) failed = true;
-      else properties = data ?? [];
-    } catch {
-      failed = true;
-    }
-  }
   return (
     <>
       <JsonLd
@@ -42,11 +26,7 @@ export default async function Home() {
           sameAs: [TIKTOK_URL],
         }}
       />
-      <Catalog
-        properties={properties}
-        configured={configured}
-        failed={failed}
-      />
+      <PublicCatalog />
     </>
   );
 }

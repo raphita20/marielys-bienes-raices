@@ -18,6 +18,7 @@ function createPreviewStore(): OwnerStore & { dispose(): void } {
         description:
           "Este es un inmueble ficticio para conocer el panel. Aquí podrás describir sus espacios, parqueos, servicios y condiciones del alquiler.",
         type: "Apartamento",
+        operation: "Alquiler",
         city: "Ciudad de ejemplo",
         neighborhood: "Zona residencial",
         price: 850,
@@ -38,6 +39,7 @@ function createPreviewStore(): OwnerStore & { dispose(): void } {
         description:
           "Borrador de demostración. Puedes editar sus datos, agregar fotos y probar la publicación sin cambiar el catálogo real.",
         type: "Casa",
+        operation: "Alquiler",
         city: "Ciudad de ejemplo",
         neighborhood: "",
         price: 1100,

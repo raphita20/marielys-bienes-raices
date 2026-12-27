@@ -53,6 +53,7 @@ test("keeps brand colors when dark mode is enabled and changed live", async ({
   await page.screenshot({
     path: testInfo.outputPath("dark-preference.png"),
     fullPage: true,
+    scale: "css",
   });
 });
 

@@ -728,6 +728,73 @@
   border: 1px solid var(--line);
   border-radius: 12px;
 }
+.owner-operation-choice legend {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.owner-operation-choice p {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.owner-operation-choice > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.owner-operation-choice label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  min-width: 0;
+}
+.owner-operation-choice label.selected {
+  border-color: var(--wine);
+  background: #faf1ef;
+}
+.owner-operation-choice label:focus-within {
+  outline: 3px solid var(--wine);
+  outline-offset: 3px;
+}
+.owner-step-form .owner-operation-choice input {
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  padding: 0;
+  margin: 0;
+  flex: 0 0 22px;
+  accent-color: var(--wine);
+}
+.owner-operation-choice span {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.owner-operation-choice strong {
+  font-size: 20px;
+}
+.owner-operation-choice small {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.owner-operation-label {
+  display: inline-block;
+  margin: 12px 0 0;
+  color: var(--wine);
+  font-size: 16px;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .owner-operation-choice > div {
+    grid-template-columns: 1fr;
+  }
+}
 .owner-step-form fieldset {
   border: 0;
   padding: 0;

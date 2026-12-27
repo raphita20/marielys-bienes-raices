@@ -14,14 +14,14 @@ export const metadata: Metadata = {
     template: "%s | Marielys Carvajal",
   },
   description:
-    "Encuentra tu próximo espacio con Marielys Carvajal. Inmuebles en alquiler y acompañamiento personalizado.",
+    "Encuentra tu próximo espacio con Marielys Carvajal. Venta y alquiler de inmuebles con acompañamiento personalizado.",
   openGraph: {
     type: "website",
     locale: "es_EC",
     siteName: SITE_NAME,
     title: "Encuentra tu próximo hogar | Marielys Carvajal",
     description:
-      "Inmuebles en alquiler y atención personalizada en Portoviejo. Conoce los espacios disponibles y conversa directamente con Marielys.",
+      "Inmuebles en venta y alquiler con atención personalizada en Portoviejo. Conoce los espacios disponibles y conversa directamente con Marielys.",
     url: SITE_URL,
     images: [
       { url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: SITE_NAME },

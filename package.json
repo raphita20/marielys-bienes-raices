@@ -11,7 +11,8 @@
     "test:owner": "playwright test tests/owner.spec.ts",
     "test:identity": "node --test scripts/owner-identity.test.mjs",
     "test:admin-access": "node --test scripts/admin-access.test.mjs",
-    "test:catalog": "node --test scripts/catalog-utils.test.mjs"
+    "test:catalog": "node --test scripts/catalog-utils.test.mjs scripts/sale-and-inquiry.test.mjs",
+    "test:sales-fixture": "playwright test --config playwright.sales.config.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",

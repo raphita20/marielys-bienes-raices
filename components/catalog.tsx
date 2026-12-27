@@ -32,6 +32,12 @@ import {
 } from "@/lib/catalog-utils.mjs";
 import { CONTACT_PHONE, TIKTOK_URL } from "@/lib/site";
 import { PROPERTY_TYPES, propertyTypeLabel } from "@/lib/property-types.mjs";
+import {
+  operationPhrase,
+  priceSuffix,
+  propertyOperation,
+} from "@/lib/property-operations.mjs";
+import { OwnerInquiry } from "./owner-inquiry";
 
 const decorativeHouse =
   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85";
@@ -39,10 +45,14 @@ export function Catalog({
   properties,
   configured,
   failed,
+  operation = "Alquiler",
+  compact = false,
 }: {
   properties: Property[];
   configured: boolean;
   failed: boolean;
+  operation?: Property["operation"];
+  compact?: boolean;
 }) {
   const [menu, setMenu] = useState(false);
   const [city, setCity] = useState("");
@@ -50,18 +60,19 @@ export function Catalog({
   const [budget, setBudget] = useState("");
   const [currency, setCurrency] = useState("USD");
   const contact = whatsapp(
-    "Hola Marielys, me gustaría recibir información sobre tus inmuebles en alquiler.",
+    "Hola Marielys, me gustaría recibir información sobre tus inmuebles en venta o alquiler.",
   );
   const cities = uniqueCities(properties.map((p) => p.city));
   const filtered = useMemo(
     () =>
       properties.filter(
         (p) =>
+          propertyOperation(p) === operation &&
           locationMatches(city, p.city, p.neighborhood) &&
           (!type || propertyTypeLabel(p.type) === type) &&
           (!budget || (p.currency === currency && p.price <= Number(budget))),
       ),
-    [properties, city, type, budget, currency],
+    [properties, operation, city, type, budget, currency],
   );
   function contactLink(label: string, className = "button") {
     return contact ? (
@@ -93,70 +104,85 @@ export function Catalog({
             {menu ? <X /> : <Menu />}
           </button>
           <nav className={menu ? "nav open" : "nav"} aria-label="Principal">
-            <a href="#catalogo" onClick={() => setMenu(false)}>
-              Inmuebles
-            </a>
+            <Link href="/ventas" onClick={() => setMenu(false)}>
+              Ventas
+            </Link>
+            <Link href="/alquileres" onClick={() => setMenu(false)}>
+              Alquileres
+            </Link>
             <a href="#nosotros" onClick={() => setMenu(false)}>
               Sobre Marielys
             </a>
-            <a href="#proceso" onClick={() => setMenu(false)}>
-              Cómo funciona
+            <a href="#propietarios" onClick={() => setMenu(false)}>
+              Publica tu propiedad
             </a>
             {contactLink("Conversemos", "button button-small")}
           </nav>
         </div>
       </header>
       <main>
-        <section className="hero container">
-          <div className="hero-copy">
-            <span className="eyebrow">
-              <span className="gold-line" /> ESPACIOS PARA COMENZAR DE NUEVO
-            </span>
-            <h1>
-              Tu próximo hogar.
-              <br />
-              <em>Tu nueva historia.</em>
-            </h1>
+        {compact ? (
+          <section className="container catalog-intro">
+            <span className="eyebrow">ENCUENTRA TU PRÓXIMO ESPACIO</span>
+            <h1>Inmuebles {operationPhrase({ operation })}</h1>
             <p>
-              Hay un lugar que se siente como tú. Te ayudo a encontrarlo con la
-              tranquilidad y el acompañamiento que mereces.
+              {operation === "Venta"
+                ? "Un nuevo hogar o tu próxima inversión. Explora propiedades en venta con atención directa de Marielys."
+                : "Un espacio que se adapte a ti. Explora alquileres y consulta sus condiciones directamente con Marielys."}
             </p>
-            <a href="#catalogo" className="button">
-              Explorar inmuebles <ArrowUpRight size={19} />
-            </a>
-            <div className="hero-note">
-              <span className="round-icon">
-                <House size={19} />
+          </section>
+        ) : (
+          <section className="hero container">
+            <div className="hero-copy">
+              <span className="eyebrow">
+                <span className="gold-line" /> ESPACIOS PARA COMENZAR DE NUEVO
               </span>
-              <span>
-                Más que un alquiler.
+              <h1>
+                Tu próximo hogar.
                 <br />
-                <strong>Un espacio para vivir a tu manera.</strong>
-              </span>
-            </div>
-          </div>
-          <div className="hero-visual">
-            <img
-              src={decorativeHouse}
-              alt="Sala luminosa de inspiración con tonos neutros"
-              fetchPriority="high"
-            />
-            <span className="image-caption">
-              Imagen de inspiración · no corresponde a un anuncio
-            </span>
-            <div className="hero-label">
-              <span className="round-icon">
-                <Sparkles size={22} />
-              </span>
-              <div>
-                Un lugar para ti.<small>El comienzo de algo bonito.</small>
+                <em>Tu nueva historia.</em>
+              </h1>
+              <p>
+                Hay un lugar que se siente como tú. Te ayudo a encontrarlo con
+                la tranquilidad y el acompañamiento que mereces.
+              </p>
+              <a href="#catalogo" className="button">
+                Explorar inmuebles <ArrowUpRight size={19} />
+              </a>
+              <div className="hero-note">
+                <span className="round-icon">
+                  <House size={19} />
+                </span>
+                <span>
+                  Compra, vende o alquila.
+                  <br />
+                  <strong>Un espacio para vivir a tu manera.</strong>
+                </span>
               </div>
             </div>
-            <span className="vertical-note">
-              MARIELYS CARVAJAL · BIENES & RAÍCES
-            </span>
-          </div>
-        </section>
+            <div className="hero-visual">
+              <img
+                src={decorativeHouse}
+                alt="Sala luminosa de inspiración con tonos neutros"
+                fetchPriority="high"
+              />
+              <span className="image-caption">
+                Imagen de inspiración · no corresponde a un anuncio
+              </span>
+              <div className="hero-label">
+                <span className="round-icon">
+                  <Sparkles size={22} />
+                </span>
+                <div>
+                  Un lugar para ti.<small>El comienzo de algo bonito.</small>
+                </div>
+              </div>
+              <span className="vertical-note">
+                MARIELYS CARVAJAL · BIENES & RAÍCES
+              </span>
+            </div>
+          </section>
+        )}
         <section
           className="search-section container"
           aria-label="Buscador de inmuebles"
@@ -204,7 +230,11 @@ export function Catalog({
               </div>
             </label>
             <label>
-              <span>Presupuesto mensual</span>
+              <span>
+                {operation === "Venta"
+                  ? "Presupuesto de compra"
+                  : "Presupuesto mensual"}
+              </span>
               <div className="budget-row">
                 <select
                   aria-label="Moneda del presupuesto"
@@ -234,7 +264,7 @@ export function Catalog({
             <ShieldCheck size={19} /> Atención directa y personalizada
           </span>
           <span>
-            <House size={19} /> Inmuebles de una sola propietaria
+            <House size={19} /> Catálogo gestionado por Marielys
           </span>
           <span>
             <MessageCircle size={19} /> Contigo en cada paso
@@ -252,6 +282,22 @@ export function Catalog({
               Ver inmuebles <ArrowDown size={16} />
             </a>
           </div>
+          <nav className="operation-tabs" aria-label="Ventas y alquileres">
+            <Link
+              className={operation === "Venta" ? "active" : ""}
+              aria-current={operation === "Venta" ? "page" : undefined}
+              href="/ventas#catalogo"
+            >
+              Ventas
+            </Link>
+            <Link
+              className={operation === "Alquiler" ? "active" : ""}
+              aria-current={operation === "Alquiler" ? "page" : undefined}
+              href="/alquileres#catalogo"
+            >
+              Alquileres
+            </Link>
+          </nav>
           <div className="catalog-toolbar">
             <div className="chips">
               {["", ...PROPERTY_TYPES].map((t) => (
@@ -282,8 +328,8 @@ export function Catalog({
                 </span>
                 <h3>Tu próximo espacio está por llegar.</h3>
                 <p>
-                  Estamos preparando nuestro catálogo de alquileres. Pronto
-                  podrás descubrir aquí todos los inmuebles.
+                  Estamos preparando nuestro catálogo. Pronto podrás descubrir
+                  aquí todos los inmuebles.
                 </p>
                 <span className="setup-note">
                   Vista inicial · pendiente de conectar Supabase
@@ -295,12 +341,14 @@ export function Catalog({
                 <h3>
                   {properties.length
                     ? "No hay inmuebles con estos filtros."
-                    : "Estamos preparando nuevos espacios."}
+                    : operation === "Venta"
+                      ? "Pronto encontrarás inmuebles en venta."
+                      : "Estamos preparando nuevos espacios."}
                 </h3>
                 <p>
                   {properties.length
                     ? "Prueba otra ubicación, tipo o presupuesto."
-                    : "Vuelve pronto para conocer los alquileres disponibles."}
+                    : "Puedes consultar a Marielys o volver pronto para ver nuevas publicaciones."}
                 </p>
                 {properties.length > 0 && (
                   <button
@@ -346,15 +394,26 @@ export function Catalog({
                         {formatCity(p.city)}
                       </span>
                       <h3>{propertyTitle(p)}</h3>
+                      <span className="property-operation">
+                        {operationPhrase(p)}
+                      </span>
                       <div className="property-features">
-                        <span>
-                          <BedDouble size={16} />
-                          {countLabel(p.bedrooms, "habitación", "habitaciones")}
-                        </span>
-                        <span>
-                          <Bath size={16} />
-                          {countLabel(p.bathrooms, "baño", "baños")}
-                        </span>
+                        {p.type !== "Terreno" && (
+                          <>
+                            <span>
+                              <BedDouble size={16} />
+                              {countLabel(
+                                p.bedrooms,
+                                "habitación",
+                                "habitaciones",
+                              )}
+                            </span>
+                            <span>
+                              <Bath size={16} />
+                              {countLabel(p.bathrooms, "baño", "baños")}
+                            </span>
+                          </>
+                        )}
                         <span>
                           <Square size={15} />
                           {p.area} m²
@@ -362,7 +421,8 @@ export function Catalog({
                       </div>
                       <div className="property-price">
                         <strong>
-                          {money(p.price, p.currency)} <small>/ mes</small>
+                          {money(p.price, p.currency)}{" "}
+                          <small>{priceSuffix(p)}</small>
                         </strong>
                         <ArrowUpRight size={20} />
                       </div>
@@ -373,6 +433,7 @@ export function Catalog({
             )}
           </div>
         </section>
+        <OwnerInquiry />
         <section className="about-section" id="nosotros">
           <div className="container about-grid">
             <figure className="about-portrait">

@@ -26,6 +26,12 @@ import { money, type Property } from "@/lib/supabase";
 import { preparePropertyPhoto } from "@/lib/property-photo";
 import { countLabel, formatCity } from "@/lib/catalog-utils.mjs";
 import { PROPERTY_TYPES, propertyTypeLabel } from "@/lib/property-types.mjs";
+import {
+  PROPERTY_OPERATIONS,
+  propertyOperation,
+  operationStatuses,
+  priceSuffix,
+} from "@/lib/property-operations.mjs";
 
 const steps = [
   "El inmueble",
@@ -53,6 +59,7 @@ export function PropertyEditor({
   const [draft, setDraft] = useState<Property>({
     ...property,
     type: propertyTypeLabel(property.type),
+    operation: propertyOperation(property),
     photos: [...property.photos],
   });
   const [newRecord, setNewRecord] = useState(isNew);
@@ -98,6 +105,8 @@ export function PropertyEditor({
   }
   function invalidStep(): number | null {
     if (
+      !PROPERTY_OPERATIONS.includes(draft.operation) ||
+      !operationStatuses(draft).includes(draft.status) ||
       !draft.title.trim() ||
       draft.title.length > 120 ||
       draft.description.trim().length < 10 ||
@@ -371,6 +380,49 @@ export function PropertyEditor({
         <fieldset disabled={busy}>
           {step === 0 && (
             <div className="owner-field-grid">
+              <fieldset className="owner-operation-choice full-width">
+                <legend>¿Qué quieres publicar?</legend>
+                <p>Elige la sección donde aparecerá este inmueble.</p>
+                <div>
+                  {PROPERTY_OPERATIONS.map((operation) => (
+                    <label
+                      key={operation}
+                      className={
+                        draft.operation === operation ? "selected" : ""
+                      }
+                    >
+                      <input
+                        type="radio"
+                        name="operation"
+                        value={operation}
+                        checked={draft.operation === operation}
+                        onChange={() => {
+                          setDraft((current) => ({
+                            ...current,
+                            operation,
+                            status:
+                              current.status === "Alquilado" ||
+                              current.status === "Vendido"
+                                ? "Disponible"
+                                : current.status,
+                          }));
+                          setDirty(true);
+                        }}
+                      />
+                      <span>
+                        <strong>
+                          {operation === "Venta" ? "Vender" : "Alquilar"}
+                        </strong>
+                        <small>
+                          {operation === "Venta"
+                            ? "Precio total de venta"
+                            : "Precio de alquiler por mes"}
+                        </small>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
               <label className="form-field full-width">
                 Título del anuncio{" "}
                 <span className="owner-field-tip">
@@ -389,9 +441,17 @@ export function PropertyEditor({
                 Tipo de inmueble
                 <select
                   value={draft.type}
-                  onChange={(e) =>
-                    update("type", e.target.value as Property["type"])
-                  }
+                  onChange={(e) => {
+                    const type = e.target.value as Property["type"];
+                    setDraft((current) => ({
+                      ...current,
+                      type,
+                      ...(type === "Terreno"
+                        ? { bedrooms: 0, bathrooms: 0 }
+                        : {}),
+                    }));
+                    setDirty(true);
+                  }}
                 >
                   {PROPERTY_TYPES.map((value) => (
                     <option key={value}>{value}</option>
@@ -402,7 +462,7 @@ export function PropertyEditor({
                 Descripción y condiciones
                 <span className="owner-field-tip">
                   Incluye parqueos, si está amueblado, mascotas, servicios,
-                  depósito y requisitos que correspondan.
+                  condiciones y requisitos que correspondan.
                 </span>
                 <textarea
                   required
@@ -411,14 +471,14 @@ export function PropertyEditor({
                   rows={7}
                   value={draft.description}
                   onChange={(e) => update("description", e.target.value)}
-                  placeholder="Describe los espacios, comodidades y condiciones del alquiler…"
+                  placeholder={`Describe los espacios, comodidades y condiciones ${draft.operation === "Venta" ? "de la venta" : "del alquiler"}…`}
                 />
               </label>
               <div className="owner-description-help">
                 <strong>¿No sabes por dónde empezar?</strong>
                 <p>
-                  Cuenta qué incluye, qué hay cerca y qué necesita la persona
-                  para alquilarlo.
+                  Cuenta qué incluye, qué hay cerca y las condiciones para{" "}
+                  {draft.operation === "Venta" ? "comprarlo" : "alquilarlo"}.
                 </p>
                 <button
                   type="button"
@@ -427,7 +487,9 @@ export function PropertyEditor({
                   onClick={() =>
                     update(
                       "description",
-                      "Características del inmueble:\n\nParqueos y comodidades:\n\nServicios incluidos:\n\nDepósito y requisitos:\n",
+                      draft.operation === "Venta"
+                        ? "Características del inmueble:\n\nUbicación y entorno:\n\nServicios disponibles:\n\nCondiciones de venta y visitas:\n"
+                        : "Características del inmueble:\n\nParqueos y comodidades:\n\nServicios incluidos:\n\nDepósito y requisitos:\n",
                     )
                   }
                 >
@@ -463,7 +525,9 @@ export function PropertyEditor({
                 />
               </label>
               <label className="form-field">
-                Precio mensual
+                {draft.operation === "Venta"
+                  ? "Precio de venta"
+                  : "Precio mensual"}
                 <input
                   required
                   type="number"
@@ -488,30 +552,38 @@ export function PropertyEditor({
                   <option value="DOP">Pesos dominicanos · DOP</option>
                 </select>
               </label>
-              <label className="form-field">
-                Habitaciones
-                <input
-                  required
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  max="100"
-                  value={draft.bedrooms}
-                  onChange={(e) => update("bedrooms", Number(e.target.value))}
-                />
-              </label>
-              <label className="form-field">
-                Baños
-                <input
-                  required
-                  type="number"
-                  inputMode="numeric"
-                  min="0"
-                  max="100"
-                  value={draft.bathrooms}
-                  onChange={(e) => update("bathrooms", Number(e.target.value))}
-                />
-              </label>
+              {draft.type !== "Terreno" && (
+                <>
+                  <label className="form-field">
+                    Habitaciones
+                    <input
+                      required
+                      type="number"
+                      inputMode="numeric"
+                      min="0"
+                      max="100"
+                      value={draft.bedrooms}
+                      onChange={(e) =>
+                        update("bedrooms", Number(e.target.value))
+                      }
+                    />
+                  </label>
+                  <label className="form-field">
+                    Baños
+                    <input
+                      required
+                      type="number"
+                      inputMode="numeric"
+                      min="0"
+                      max="100"
+                      value={draft.bathrooms}
+                      onChange={(e) =>
+                        update("bathrooms", Number(e.target.value))
+                      }
+                    />
+                  </label>
+                </>
+              )}
               <label className="form-field">
                 Superficie en m²
                 <input
@@ -534,14 +606,14 @@ export function PropertyEditor({
                     update("status", e.target.value as Property["status"])
                   }
                 >
-                  {["Disponible", "Reservado", "Alquilado"].map((value) => (
+                  {operationStatuses(draft).map((value) => (
                     <option key={value}>{value}</option>
                   ))}
                 </select>
               </label>
               <p className="owner-field-note full-width">
                 <ShieldCheck size={20} /> No publiques direcciones privadas,
-                documentos ni datos personales de inquilinos.
+                documentos ni datos personales de terceros.
               </p>
             </div>
           )}
@@ -719,7 +791,7 @@ export function PropertyEditor({
                 )}
                 <div className="owner-review-content">
                   <span className="eyebrow">
-                    {draft.type} · {draft.status}
+                    {draft.type} · {draft.operation} · {draft.status}
                   </span>
                   <h3>{draft.title}</h3>
                   <p>
@@ -728,17 +800,22 @@ export function PropertyEditor({
                     {draft.city}
                   </p>
                   <strong>
-                    {money(draft.price, draft.currency)} <small>/ mes</small>
+                    {money(draft.price, draft.currency)}{" "}
+                    <small>{priceSuffix(draft)}</small>
                   </strong>
                   <div className="owner-card-features">
-                    <span>
-                      <BedDouble size={19} />
-                      {draft.bedrooms} hab.
-                    </span>
-                    <span>
-                      <Bath size={19} />
-                      {countLabel(draft.bathrooms, "baño", "baños")}
-                    </span>
+                    {draft.type !== "Terreno" && (
+                      <>
+                        <span>
+                          <BedDouble size={19} />
+                          {draft.bedrooms} hab.
+                        </span>
+                        <span>
+                          <Bath size={19} />
+                          {countLabel(draft.bathrooms, "baño", "baños")}
+                        </span>
+                      </>
+                    )}
                     <span>
                       <Square size={19} />
                       {draft.area} m²

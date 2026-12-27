@@ -31,7 +31,7 @@ test("location search, contacts and privacy work on mobile", async ({
   ).toBeVisible();
   await page.getByRole("link", { name: "Aviso de privacidad" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Aviso de privacidad",
+    "Política de privacidad y tratamiento de datos personales",
   );
   await page.setViewportSize({ width: 320, height: 850 });
   expect(

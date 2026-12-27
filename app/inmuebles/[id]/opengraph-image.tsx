@@ -4,9 +4,10 @@ import { getPublishedProperty } from "@/lib/properties";
 import { countLabel, formatCity, propertyTitle } from "@/lib/catalog-utils.mjs";
 import { money, photoUrl } from "@/lib/supabase";
 import { propertyTypeLabel } from "@/lib/property-types.mjs";
+import { operationPhrase, priceSuffix } from "@/lib/property-operations.mjs";
 
 export const dynamic = "force-dynamic";
-export const alt = "Inmueble en alquiler · Marielys Carvajal";
+export const alt = "Inmueble · Marielys Carvajal";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -102,7 +103,8 @@ export default async function PropertyShareImage({
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 22, color: "#494144" }}>
-            {propertyTypeLabel(p.type)} en alquiler · {formatCity(p.city)}
+            {propertyTypeLabel(p.type)} {operationPhrase(p)} ·{" "}
+            {formatCity(p.city)}
           </div>
           <div
             style={{
@@ -115,8 +117,9 @@ export default async function PropertyShareImage({
             {title.slice(0, 125)}
           </div>
           <div style={{ display: "flex", fontSize: 27, color: "#494144" }}>
-            {countLabel(p.bedrooms, "habitación", "habitaciones")} ·{" "}
-            {countLabel(p.bathrooms, "baño", "baños")} · {p.area} m²
+            {p.type === "Terreno"
+              ? `${p.area} m² de terreno`
+              : `${countLabel(p.bedrooms, "habitación", "habitaciones")} · ${countLabel(p.bathrooms, "baño", "baños")} · ${p.area} m²`}
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
@@ -128,7 +131,7 @@ export default async function PropertyShareImage({
               color: "#7e3547",
             }}
           >
-            {money(p.price, p.currency)} / mes
+            {money(p.price, p.currency)} {priceSuffix(p)}
           </div>
           <div style={{ display: "flex", fontSize: 21, color: "#494144" }}>
             Fotos, detalles y contacto directo con Marielys

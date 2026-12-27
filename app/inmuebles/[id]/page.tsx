@@ -11,51 +11,86 @@ import {
 } from "lucide-react";
 import { Brand } from "@/components/brand";
 import { Gallery } from "@/components/gallery";
-import {
-  configured,
-  getSupabase,
-  money,
-  whatsapp,
-  type Property,
-} from "@/lib/supabase";
-import { cache } from "react";
+import { ShareProperty } from "@/components/share-property";
+import { JsonLd } from "@/components/json-ld";
+import { money, whatsapp, photoUrl } from "@/lib/supabase";
+import { getPublishedProperty } from "@/lib/properties";
+import { countLabel, formatCity, propertyTitle } from "@/lib/catalog-utils.mjs";
+import { SITE_NAME, SITE_URL, TIKTOK_URL } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
-const getProperty = cache(async (id: string): Promise<Property | null> => {
-  if (
-    !configured ||
-    !/^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i.test(id)
-  )
-    return null;
-  const { data, error } = await getSupabase()
-    .from("properties")
-    .select("*")
-    .eq("id", id)
-    .eq("published", true)
-    .maybeSingle();
-  if (error)
-    throw new Error("No se pudo cargar el inmueble. Intenta nuevamente.");
-  return data;
-});
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = await getProperty((await params).id);
-  return p
-    ? {
-        title: p.title,
-        description: `${p.type} en alquiler en ${p.city}. ${p.description.slice(0, 130)}`,
-      }
-    : { title: "Inmueble no disponible", robots: { index: false } };
+  const p = await getPublishedProperty((await params).id);
+  if (!p) return { title: "Inmueble no disponible", robots: { index: false } };
+  const title = propertyTitle(p);
+  const description = `${money(p.price, p.currency)} al mes. ${countLabel(p.bedrooms, "habitación", "habitaciones")}, ${countLabel(p.bathrooms, "baño", "baños")}, ${p.area} m². ${p.description.replace(/\s+/g, " ").slice(0, 95)}`;
+  const url = `${SITE_URL}/inmuebles/${p.id}`;
+  const image = {
+    url: `${url}/opengraph-image`,
+    width: 1200,
+    height: 630,
+    alt: title,
+  };
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "es_EC",
+      siteName: SITE_NAME,
+      title,
+      description,
+      url,
+      images: [image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
+    },
+  };
 }
 export default async function PropertyPage({ params }: Props) {
-  const p = await getProperty((await params).id);
+  const p = await getPublishedProperty((await params).id);
   if (!p) notFound();
+  const title = propertyTitle(p);
+  const url = `${SITE_URL}/inmuebles/${p.id}`;
   const contact = whatsapp(
-    `Hola Marielys, me interesa el inmueble “${p.title}”, referencia ${p.id}. ¿Podrías darme más información?`,
+    `Hola Marielys, me interesa el inmueble “${title}”. ${url} ¿Podrías darme más información?`,
   );
   return (
     <>
-      <header className="header">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "RealEstateListing",
+          name: title,
+          description: p.description,
+          url,
+          image: p.photos.map(photoUrl),
+          datePosted: p.created_at,
+          offers: {
+            "@type": "Offer",
+            price: p.price,
+            priceCurrency: p.currency,
+            availability:
+              p.status === "Disponible"
+                ? "https://schema.org/InStock"
+                : "https://schema.org/OutOfStock",
+            url,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: p.price,
+              priceCurrency: p.currency,
+              unitText: "MONTH",
+            },
+          },
+        }}
+      />
+      <header className="header public-page-header">
         <div className="container header-inner">
           <Brand />
           <Link href="/#catalogo" className="text-link">
@@ -68,13 +103,13 @@ export default async function PropertyPage({ params }: Props) {
           {p.type} EN ALQUILER · {p.status}
         </span>
         <h1 style={{ fontSize: "clamp(32px,4vw,55px)", margin: "18px 0" }}>
-          {p.title}
+          {title}
         </h1>
         <p style={{ color: "var(--muted)", marginBottom: 25 }}>
           <MapPin size={16} /> {p.neighborhood ? `${p.neighborhood}, ` : ""}
-          {p.city}
+          {formatCity(p.city)}
         </p>
-        <Gallery photos={p.photos} title={p.title} />
+        <Gallery photos={p.photos} title={title} />
         <div className="property-detail-layout">
           <article>
             <h2 style={{ fontSize: 32 }}>
@@ -83,11 +118,11 @@ export default async function PropertyPage({ params }: Props) {
             <div className="property-features" style={{ margin: "25px 0" }}>
               <span>
                 <BedDouble size={18} />
-                {p.bedrooms} habitaciones
+                {countLabel(p.bedrooms, "habitación", "habitaciones")}
               </span>
               <span>
                 <Bath size={18} />
-                {p.bathrooms} baños
+                {countLabel(p.bathrooms, "baño", "baños")}
               </span>
               <span>
                 <Square size={18} />
@@ -117,12 +152,19 @@ export default async function PropertyPage({ params }: Props) {
             ) : (
               <p>Canal de contacto pendiente de configurar.</p>
             )}
+            <ShareProperty title={title} url={url} />
           </aside>
         </div>
       </main>
       <footer className="container footer-bottom">
         <Brand />
-        <Link href="/">Volver al inicio</Link>
+        <div className="footer-legal">
+          <Link href="/privacidad">Privacidad</Link>
+          <a href={TIKTOK_URL} target="_blank" rel="noreferrer">
+            TikTok
+          </a>
+          <Link href="/">Volver al inicio</Link>
+        </div>
       </footer>
     </>
   );

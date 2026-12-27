@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { WHATSAPP_NUMBER } from "./site";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -46,7 +47,9 @@ export function money(value: number, currency: string) {
   }).format(value);
 }
 export function whatsapp(message: string) {
-  const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
+  const number = (
+    process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || WHATSAPP_NUMBER
+  ).replace(/\D/g, "");
   return number && /^\d{8,15}$/.test(number)
     ? `https://wa.me/${number}?text=${encodeURIComponent(message)}`
     : null;

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { DEFAULT_SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const viewport: Viewport = {
   colorScheme: "only light",
@@ -7,12 +8,31 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Marielys Carvajal | Encuentra tu próximo hogar",
     template: "%s | Marielys Carvajal",
   },
   description:
     "Encuentra tu próximo espacio con Marielys Carvajal. Inmuebles en alquiler y acompañamiento personalizado.",
+  openGraph: {
+    type: "website",
+    locale: "es_EC",
+    siteName: SITE_NAME,
+    title: "Encuentra tu próximo hogar | Marielys Carvajal",
+    description:
+      "Inmuebles en alquiler y atención personalizada en Portoviejo. Conoce los espacios disponibles y conversa directamente con Marielys.",
+    url: SITE_URL,
+    images: [
+      { url: DEFAULT_SHARE_IMAGE, width: 1200, height: 630, alt: SITE_NAME },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_NAME,
+    description: "Tu próximo hogar, con atención cercana y personalizada.",
+    images: [DEFAULT_SHARE_IMAGE],
+  },
 };
 export default function RootLayout({
   children,

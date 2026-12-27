@@ -10,7 +10,8 @@
     "test:theme": "playwright test tests/theme.spec.ts",
     "test:owner": "playwright test tests/owner.spec.ts",
     "test:identity": "node --test scripts/owner-identity.test.mjs",
-    "test:admin-access": "node --test scripts/admin-access.test.mjs"
+    "test:admin-access": "node --test scripts/admin-access.test.mjs",
+    "test:catalog": "node --test scripts/catalog-utils.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",

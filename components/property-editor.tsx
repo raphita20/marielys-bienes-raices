@@ -24,6 +24,7 @@ import {
 import type { OwnerStore } from "@/lib/owner-store";
 import { money, type Property } from "@/lib/supabase";
 import { preparePropertyPhoto } from "@/lib/property-photo";
+import { countLabel, formatCity } from "@/lib/catalog-utils.mjs";
 
 const steps = [
   "El inmueble",
@@ -443,6 +444,10 @@ export function PropertyEditor({
                   autoComplete="address-level2"
                   value={draft.city}
                   onChange={(e) => update("city", e.target.value)}
+                  onBlur={() => {
+                    if (draft.city.trim())
+                      update("city", formatCity(draft.city));
+                  }}
                   placeholder="Ciudad del inmueble"
                 />
               </label>
@@ -730,7 +735,7 @@ export function PropertyEditor({
                     </span>
                     <span>
                       <Bath size={19} />
-                      {draft.bathrooms} baños
+                      {countLabel(draft.bathrooms, "baño", "baños")}
                     </span>
                     <span>
                       <Square size={19} />
@@ -739,7 +744,12 @@ export function PropertyEditor({
                   </div>
                   <p className="description">{draft.description}</p>
                   <span className="owner-review-count">
-                    {draft.photos.length} fotografías en la galería
+                    {countLabel(
+                      draft.photos.length,
+                      "fotografía",
+                      "fotografías",
+                    )}{" "}
+                    en la galería
                   </span>
                 </div>
               </article>

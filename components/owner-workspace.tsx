@@ -23,6 +23,7 @@ import { Brand } from "./brand";
 import { PropertyEditor } from "./property-editor";
 import { money, type Property } from "@/lib/supabase";
 import type { OwnerStore } from "@/lib/owner-store";
+import { countLabel } from "@/lib/catalog-utils.mjs";
 
 export const emptyProperty = (): Property => ({
   id: crypto.randomUUID(),
@@ -282,7 +283,7 @@ export function OwnerWorkspace({
                   <p>Edita, organiza y publica a tu ritmo.</p>
                 </div>
                 <span className="owner-count" aria-live="polite">
-                  {filtered.length} resultados
+                  {countLabel(filtered.length, "resultado", "resultados")}
                 </span>
               </div>
               <label className="owner-search">
@@ -411,7 +412,7 @@ export function OwnerWorkspace({
                           </span>
                           <span>
                             <Bath size={17} />
-                            {p.bathrooms} baños
+                            {countLabel(p.bathrooms, "baño", "baños")}
                           </span>
                           <span>
                             <Square size={17} />

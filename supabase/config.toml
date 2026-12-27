@@ -1,0 +1,7 @@
+project_id = "marielys-bienes-raices"
+
+# Solo se declaran los ajustes que queremos modificar en el proyecto remoto.
+# El acceso de la cuenta propietaria existente sigue funcionando.
+[auth]
+enable_signup = false
+minimum_password_length = 10

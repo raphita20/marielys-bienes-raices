@@ -23,6 +23,14 @@ import {
 } from "lucide-react";
 import { Brand } from "./brand";
 import { money, photoUrl, whatsapp, type Property } from "@/lib/supabase";
+import {
+  countLabel,
+  formatCity,
+  locationMatches,
+  propertyTitle,
+  uniqueCities,
+} from "@/lib/catalog-utils.mjs";
+import { CONTACT_PHONE, TIKTOK_URL } from "@/lib/site";
 
 const decorativeHouse =
   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85";
@@ -43,12 +51,12 @@ export function Catalog({
   const contact = whatsapp(
     "Hola Marielys, me gustaría recibir información sobre tus inmuebles en alquiler.",
   );
-  const cities = [...new Set(properties.map((p) => p.city))].sort();
+  const cities = uniqueCities(properties.map((p) => p.city));
   const filtered = useMemo(
     () =>
       properties.filter(
         (p) =>
-          (!city || p.city === city) &&
+          locationMatches(city, p.city, p.neighborhood) &&
           (!type || p.type === type) &&
           (!budget || (p.currency === currency && p.price <= Number(budget))),
       ),
@@ -165,15 +173,20 @@ export function Catalog({
               <span>
                 <MapPin size={16} /> Ubicación
               </span>
-              <div className="select-wrap">
-                <select value={city} onChange={(e) => setCity(e.target.value)}>
-                  <option value="">Todas las ubicaciones</option>
-                  {cities.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </select>
-                <ChevronDown size={15} />
-              </div>
+              <input
+                type="search"
+                list="catalog-cities"
+                aria-label="Buscar por ciudad o sector"
+                placeholder="Ciudad o sector"
+                value={city}
+                onChange={(e) => setCity(e.target.value)}
+                autoComplete="off"
+              />
+              <datalist id="catalog-cities">
+                {cities.map((c) => (
+                  <option key={c} value={c} />
+                ))}
+              </datalist>
             </label>
             <label>
               <span>
@@ -251,7 +264,9 @@ export function Catalog({
                 </button>
               ))}
             </div>
-            <span aria-live="polite">{filtered.length} inmuebles</span>
+            <span aria-live="polite">
+              {countLabel(filtered.length, "inmueble", "inmuebles")}
+            </span>
           </div>
           <div id="busqueda-resultados">
             {failed ? (
@@ -311,7 +326,7 @@ export function Catalog({
                       {p.photos[0] ? (
                         <img
                           src={photoUrl(p.photos[0])}
-                          alt={p.title}
+                          alt={propertyTitle(p)}
                           loading="lazy"
                         />
                       ) : (
@@ -327,17 +342,17 @@ export function Catalog({
                       <span className="property-location">
                         <MapPin size={13} />
                         {p.neighborhood ? `${p.neighborhood}, ` : ""}
-                        {p.city}
+                        {formatCity(p.city)}
                       </span>
-                      <h3>{p.title}</h3>
+                      <h3>{propertyTitle(p)}</h3>
                       <div className="property-features">
                         <span>
                           <BedDouble size={16} />
-                          {p.bedrooms}
+                          {countLabel(p.bedrooms, "habitación", "habitaciones")}
                         </span>
                         <span>
                           <Bath size={16} />
-                          {p.bathrooms}
+                          {countLabel(p.bathrooms, "baño", "baños")}
                         </span>
                         <span>
                           <Square size={15} />
@@ -464,6 +479,28 @@ export function Catalog({
             </p>
           )}
         </section>
+        <section
+          className="contact-details container"
+          aria-label="Datos de contacto de Marielys"
+        >
+          <a href={contact ?? "#contacto"} target="_blank" rel="noreferrer">
+            <MessageCircle size={22} />
+            <span>
+              <strong>WhatsApp</strong>
+              {CONTACT_PHONE}
+            </span>
+            <ArrowUpRight size={18} />
+          </a>
+          <a href={TIKTOK_URL} target="_blank" rel="noreferrer">
+            <span className="social-label" aria-hidden="true">
+              TikTok
+            </span>
+            <span>
+              <strong>Sigue a Marielys</strong>@bienesraicesmarielys
+            </span>
+            <ArrowUpRight size={18} />
+          </a>
+        </section>
       </main>
       <footer className="footer container">
         <div className="footer-main">
@@ -481,7 +518,10 @@ export function Catalog({
           <span>
             © {new Date().getFullYear()} Marielys Carvajal · Bienes y Raíces
           </span>
-          <Link href="/admin">Acceso privado</Link>
+          <div className="footer-legal">
+            <Link href="/privacidad">Aviso de privacidad</Link>
+            <Link href="/admin">Acceso privado</Link>
+          </div>
         </div>
       </footer>
     </>

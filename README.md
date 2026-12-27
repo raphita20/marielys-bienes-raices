@@ -38,7 +38,7 @@ npm run test:owner
 
 Se prueban acceso sin autorización, búsqueda y filtros, validación por pasos, borradores, carga/reducción de fotos, portada, publicación de demostración, ocultación, edición, eliminación, rechazo de archivos incompatibles y diseño a 320 px. Son pruebas de interfaz con el almacén aislado de demostración; la integración con Supabase/RLS necesita verificarse por separado con el proyecto real.
 
-**Pendiente del propietario:** número de WhatsApp, ciudad/país, moneda definitiva y fotografías de los inmuebles reales. La sección de presentación utiliza el retrato proporcionado por el propietario, optimizado a WebP en `public/images/marielys-carvajal.webp`, sin alterar sus rasgos. Se muestra con encuadre circular y tamaños adaptables mediante `next/image`. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
+**Contacto confirmado:** WhatsApp +593 98 690 2559 y TikTok @bienesraicesmarielys. La moneda se indica en cada publicación. La sección de presentación utiliza el retrato proporcionado por el propietario, optimizado a WebP en `public/images/marielys-carvajal.webp`, sin alterar sus rasgos. Se muestra con encuadre circular y tamaños adaptables mediante `next/image`. La foto ambiental de portada es decorativa, remota (Unsplash), y está identificada como tal.
 
 ## Legibilidad
 
@@ -110,7 +110,7 @@ El asistente solicita la Project URL, la clave privada `secret`/`service_role` y
 **Detalle técnico:** Supabase Auth requiere un identificador con formato email para su API de contraseña. `owner-identity.mjs` convierte el nombre de usuario a un alias interno bajo el dominio reservado `.invalid`, no a un correo real. La cuenta se crea confirmada desde la API administrativa: Marielys nunca necesita aportar un correo, tener un buzón ni confirmar mensajes. No se insertan contraseñas ni registros manualmente en las tablas internas `auth.users`/`auth.identities`. La autorización sigue dependiendo del UUID de `site_owner`, no de metadatos modificables del usuario. Una cuenta creada anteriormente con otro identificador debe migrarse por la API administrativa conservando su UUID; el asistente no la modifica automáticamente.
 
 6. Completar `.env.local` con la URL y la clave **publishable** del proyecto (la clave `anon` heredada también funciona). La clave pública está diseñada para estar en el navegador: la protección real son las políticas RLS.
-7. Configurar `NEXT_PUBLIC_WHATSAPP_NUMBER` en formato internacional, solo dígitos y sin `+`. Sin un número válido no se inventa ningún contacto.
+7. `NEXT_PUBLIC_WHATSAPP_NUMBER` permite cambiar el contacto en formato internacional, solo dígitos y sin `+`. Si se omite, se usa el número confirmado `593986902559` de `lib/site.ts`.
 8. Ingresar en `/admin` con **`marielysc` y su contraseña**. Completar los pasos del inmueble, subir fotos y revisar antes de publicar.
 
 Para verificar normalización y validación del nombre de usuario: `npm run test:identity`. La creación real de la cuenta requiere el proyecto Supabase y una clave administrativa introducida de forma privada; no se debe dar por ejecutada al compilar o al probar la demostración.
@@ -132,6 +132,17 @@ Solamente la cuenta propietaria puede cargar/listar/borrar objetos del bucket. L
 Base de datos y Storage no comparten transacciones. Si falla una limpieza de archivos se informa en el panel para revisar Storage. Eliminar un inmueble primero lo oculta, después borra las fotos y finalmente el registro. Si falla un paso se puede reintentar; no se afirma que la operación terminó correctamente.
 
 ## Publicación en Vercel
+
+### Buscador, privacidad y posicionamiento
+
+- Ubicaciones: comparación sin diferencias de mayúsculas, tildes o espacios; sugerencias sin ciudades duplicadas; búsqueda por ciudad/sector y tolerancia limitada a una errata. No reescribe registros existentes.
+- Títulos genéricos: se amplían solo al mostrarlos; conserva el título original en Supabase. Etiquetas singulares/plurales en tarjetas, detalles y panel.
+- `/privacidad`: aviso sobre consultas, proveedores, almacenamiento de sesión y derechos; revisar si cambian las prácticas reales.
+- `/robots.txt` excluye el panel; `/sitemap.xml` incluye inicio, privacidad y únicamente inmuebles publicados. No sustituyen autorización ni garantizan indexación.
+- Cada inmueble publicado tiene imagen Open Graph con foto, título y precio en `/inmuebles/[id]/opengraph-image`. No genera imágenes de borradores. Las redes pueden mantener vistas previas en caché.
+- Metadatos canónicos, JSON-LD, favicon MC, icono Apple e imagen general. Al cambiar dominio, actualizar `lib/site.ts`. Regenerar imagen general: `node scripts/generate-share-image.mjs` (usa Sharp incluido por Next.js).
+- Registro cerrado mediante `supabase/config.toml`: `enable_signup=false`, contraseña mínima de 10 caracteres. El acceso sigue limitado al UUID de `site_owner`.
+- Pruebas: `npm run test:catalog` y `npx playwright test tests/public-features.spec.ts`; esta última consulta publicados sin modificar datos.
 
 1. Importar `raphita20/marielys-bienes-raices` desde Vercel.
 2. Añadir las tres variables de `.env.example` en el entorno correspondiente.

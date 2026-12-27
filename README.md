@@ -139,6 +139,15 @@ Base de datos y Storage no comparten transacciones. Si falla una limpieza de arc
 4. Agregar el dominio elegido en Vercel y configurar Site URL en Supabase Authentication.
 5. Cada cambio enviado a la rama de producción genera un despliegue. Los cambios del catálogo se guardan directamente en Supabase y no necesitan nuevos commits.
 
+### Dos tarjetas visibles en Vercel
+
+- **marielys-bienes-raices:** web pública y aplicación real. Su botón Visit abre `https://marielys-bienes-raices.vercel.app`.
+- **marielys-administracion:** acceso directo estático desde `admin-access/`. Su botón Visit redirige al panel real en `https://marielys-bienes-raices.vercel.app/admin`.
+
+Ambos proyectos se conectan al mismo repositorio y a la rama `main`. El segundo usa `admin-access` como Root Directory; no duplica Supabase ni maneja credenciales. La autenticación sigue exclusivamente en el dominio original. La ruta `/admin/vista-previa` es una demostración opcional, no otro administrador ni un tercer proyecto.
+
+Verificación del acceso directo: `npm run test:admin-access`. Más detalles en `admin-access/README.md`.
+
 ## Verificación antes del lanzamiento
 
 - [ ] Sesión anónima puede leer publicados, pero no borradores.

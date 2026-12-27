@@ -5,7 +5,10 @@ test("location search, contacts and privacy work on mobile", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Bienes y Raíces - Marielys Carvajal");
+  await expect(page).toHaveTitle("Marielys Carvajal | Bienes & Raíces");
+  await expect(
+    page.locator('link[rel="icon"][type="image/svg+xml"]'),
+  ).toHaveAttribute("href", /\/icon\.svg/);
   const search = page.getByLabel("Buscar por ciudad o sector");
   const results = page.locator("#busqueda-resultados a[href^='/inmuebles/']");
   let count = 0;

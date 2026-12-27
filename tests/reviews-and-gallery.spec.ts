@@ -110,6 +110,9 @@ test("public reviews require consent and send only name, stars and comment; no r
     { reviewer_name: sample.name, stars: 4, review_text: sample.comment },
   ]);
   await expect(wall.getByRole("heading", { name: sample.name })).toBeVisible();
+  await expect(wall.locator(".review-card small")).toHaveCount(0);
+  await expect(wall.locator(".review-card")).not.toContainText("2026");
+  await expect(wall.locator(".review-card")).not.toContainText("dic");
   await expect(
     wall.locator('input[type="email"], input[type="tel"]'),
   ).toHaveCount(0);

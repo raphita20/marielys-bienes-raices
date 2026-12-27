@@ -349,14 +349,7 @@ export function ReviewsWall({
               </span>
               <div>
                 <h3>{review.name}</h3>
-                <small>
-                  {preview
-                    ? "Ejemplo ficticio"
-                    : new Date(review.created_at).toLocaleDateString("es-EC", {
-                        month: "short",
-                        year: "numeric",
-                      })}
-                </small>
+                {preview && <small>Ejemplo ficticio</small>}
               </div>
             </div>
             <div

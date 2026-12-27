@@ -89,15 +89,17 @@ export default function PrivacyPage() {
             significa aceptar publicidad.
           </p>
           <p>
-            Si dejas una opinión, guardamos y publicamos el nombre que indiques,
-            tu valoración de 1 a 5 estrellas, el comentario y la fecha, con tu
-            autorización. No pedimos correo ni teléfono para opinar. Esta
-            información es visible para cualquier visitante y puede ser
-            encontrada por buscadores; evita incluir información privada.
-            Conservamos la opinión mientras siga publicada o hasta que solicites
-            su retirada. Puedes pedir su eliminación o retirar tu autorización
-            escribiendo a Marielys. La administradora puede eliminar opiniones,
-            pero no modificar sus textos ni valoraciones.
+            Si dejas una opinión, guardamos el nombre que indiques, tu
+            valoración de 1 a 5 estrellas, el comentario y la fecha de registro.
+            En el muro público mostramos solo tu nombre, estrellas y comentario,
+            con tu autorización; la fecha no se muestra en las tarjetas. No
+            pedimos correo ni teléfono para opinar. Esta información es visible
+            para cualquier visitante y puede ser encontrada por buscadores;
+            evita incluir información privada. Conservamos la opinión mientras
+            siga publicada o hasta que solicites su retirada. Puedes pedir su
+            eliminación o retirar tu autorización escribiendo a Marielys. La
+            administradora puede eliminar opiniones, pero no modificar sus
+            textos ni valoraciones.
           </p>
         </section>
         <section>

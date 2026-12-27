@@ -162,32 +162,6 @@ export function OwnerInquiry() {
               step="0.01"
             />
           </label>
-          <label htmlFor="inquiry-land">
-            Terreno (m²)
-            <input
-              id="inquiry-land"
-              name="landArea"
-              type="number"
-              inputMode="decimal"
-              min={0}
-              max={1000000}
-              step="0.01"
-            />
-          </label>
-          {type !== "Terreno" && (
-            <label htmlFor="inquiry-built">
-              Construcción (m²)
-              <input
-                id="inquiry-built"
-                name="builtArea"
-                type="number"
-                inputMode="decimal"
-                min={0}
-                max={1000000}
-                step="0.01"
-              />
-            </label>
-          )}
           <label htmlFor="inquiry-features" className="inquiry-wide">
             Características
             <textarea

@@ -107,12 +107,14 @@ test("inquiry requires consent and only opens a prepared WhatsApp message", asyn
   const form = page.getByRole("form", {
     name: "Vender o alquilar con Marielys",
   });
+  await expect(
+    form.locator('input[name="landArea"], input[name="builtArea"]'),
+  ).toHaveCount(0);
   await form.getByLabel("Tu nombre").fill("Persona de prueba");
   await form.getByLabel("Teléfono / WhatsApp").fill("+593 98 123 4567");
   await form.getByLabel("Tipo de propiedad").selectOption("Terreno");
   await form.getByLabel("Ciudad y sector").fill("Portoviejo, sector de prueba");
   await form.getByLabel("Precio estimado").fill("45000");
-  await form.getByLabel("Terreno (m²)").fill("500");
   const consent = form.getByRole("checkbox");
   await expect(consent).not.toBeChecked();
   await form.getByRole("button", { name: "Enviar por WhatsApp" }).click();

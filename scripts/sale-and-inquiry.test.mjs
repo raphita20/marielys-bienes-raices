@@ -65,8 +65,14 @@ test("WhatsApp inquiry includes only provided information and explicit consent",
     },
     "https://example.test/privacidad",
   );
-  assert.match(land, /Terreno \(m²\): 500/);
-  assert.doesNotMatch(land, /Habitaciones:|Construcción/);
+  assert.doesNotMatch(land, /Habitaciones:|Construcción|Terreno \(m²\)/);
+  assert.doesNotMatch(
+    buildOwnerInquiry(
+      { ...data, landArea: "200", builtArea: "150" },
+      "https://example.test/privacidad",
+    ),
+    /Terreno \(m²\)|Construcción/,
+  );
 });
 
 test("invalid data and missing consent cannot prepare a message", () => {
@@ -80,7 +86,6 @@ test("invalid data and missing consent cannot prepare a message", () => {
     { type: "Otro" },
     { price: "-1" },
     { bedrooms: "1.5" },
-    { landArea: "Infinity" },
   ]) {
     assert.throws(() =>
       buildOwnerInquiry(

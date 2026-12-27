@@ -60,9 +60,9 @@ export default function PrivacyPage() {
             formulario para vender o alquilar tu propiedad, proporcionas tu
             nombre, teléfono, tipo de operación, tipo de inmueble y ciudad o
             sector. De forma opcional puedes indicar habitaciones, precio
-            estimado, superficie de terreno o construcción y características. En
-            las conversaciones por WhatsApp también puedes facilitar el inmueble
-            de interés, preferencias y datos para coordinar una visita.
+            estimado y características. En las conversaciones por WhatsApp
+            también puedes facilitar el inmueble de interés, preferencias y
+            datos para coordinar una visita.
           </p>
           <p>
             El formulario prepara el mensaje en tu navegador. No crea una

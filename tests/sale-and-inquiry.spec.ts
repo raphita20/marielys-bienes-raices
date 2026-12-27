@@ -151,7 +151,10 @@ test("privacy describes Marielys and actual practices, not the example business"
   expect(text).toContain("Marielys Carvajal");
   expect(text).toContain("Portoviejo, Manabí, Ecuador");
   expect(text).toContain("Superintendencia de Protección de Datos Personales");
-  expect(text).toContain("no incorpora Google Analytics");
+  expect(text).toContain("No utilizamos cookies publicitarias");
+  expect(text).not.toMatch(
+    /Supabase|Vercel|Unsplash|Google Analytics|píxeles de Meta|almacenamiento local|autenticación/,
+  );
   expect(text).not.toMatch(/Angie|AS Construcciones|angiesantos|@gmail/);
   await page.setViewportSize({ width: 320, height: 900 });
   expect(

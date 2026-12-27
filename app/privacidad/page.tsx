@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { Brand } from "@/components/brand";
-import { CONTACT_PHONE, SITE_URL, TIKTOK_URL } from "@/lib/site";
+import { CONTACT_PHONE, SITE_URL } from "@/lib/site";
 import { whatsapp } from "@/lib/supabase";
 import { PRIVACY_VERSION } from "@/lib/owner-inquiry.mjs";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description:
-    "Política de privacidad y tratamiento de datos personales de Marielys Carvajal, para consultas de compra, venta y alquiler de inmuebles en Ecuador.",
+    "Conoce cómo Marielys Carvajal utiliza y protege tus datos al atender consultas de compra, venta o alquiler de inmuebles.",
   alternates: { canonical: `${SITE_URL}/privacidad` },
 };
 
 export default function PrivacyPage() {
   const contact = whatsapp(
-    "Hola Marielys, quisiera realizar una consulta o ejercer mis derechos sobre mis datos personales.",
+    "Hola Marielys, quisiera consultar sobre el uso de mis datos personales.",
   );
   return (
     <>
@@ -28,170 +28,106 @@ export default function PrivacyPage() {
         </div>
       </header>
       <main className="container privacy-page">
-        <span className="eyebrow">INFORMACIÓN CLARA, TRATO CERCANO</span>
+        <span className="eyebrow">TU PRIVACIDAD</span>
         <h1>Política de privacidad y tratamiento de datos personales</h1>
         <p className="privacy-updated">
           Última actualización: {PRIVACY_VERSION}.
         </p>
         <p>
-          Esta política explica cómo se trata la información al visitar esta
-          web, consultar un inmueble o solicitar a Marielys Carvajal que te
-          ayude a vender o alquilar tu propiedad, conforme a la Ley Orgánica de
-          Protección de Datos Personales del Ecuador y la normativa aplicable.
+          Tu información se utiliza para atenderte y acompañarte en la compra,
+          venta o alquiler de un inmueble. Aquí te explicamos cómo la cuidamos y
+          qué puedes solicitar, de acuerdo con la Ley Orgánica de Protección de
+          Datos Personales del Ecuador.
         </p>
         <section>
-          <h2>1. Responsable del tratamiento</h2>
+          <h2>1. Quién cuida tus datos</h2>
           <p>
-            Marielys Carvajal — Bienes &amp; Raíces, con domicilio de atención
-            en Portoviejo, Manabí, Ecuador, es la responsable de las consultas y
-            gestiones descritas en esta política. El contacto para asuntos de
-            privacidad y ejercicio de derechos es WhatsApp:{" "}
+            Marielys Carvajal — Bienes &amp; Raíces, en Portoviejo, Manabí,
+            Ecuador, es la responsable de tu información. Para cualquier
+            consulta sobre privacidad, escribe por WhatsApp al{" "}
             <a href={contact ?? "#derechos"} target="_blank" rel="noreferrer">
               {CONTACT_PHONE}
             </a>
-            . No se requiere un correo electrónico para utilizar el catálogo o
-            solicitar atención.
+            .
           </p>
         </section>
         <section>
-          <h2>2. Qué datos se utilizan y cómo se obtienen</h2>
+          <h2>2. Qué información recibimos</h2>
           <p>
-            Puedes consultar el catálogo sin registrarte. Si completas el
-            formulario para vender o alquilar tu propiedad, proporcionas tu
-            nombre, teléfono, tipo de operación, tipo de inmueble y ciudad o
-            sector. De forma opcional puedes indicar habitaciones, precio
-            estimado y características. En las conversaciones por WhatsApp
-            también puedes facilitar el inmueble de interés, preferencias y
-            datos para coordinar una visita.
+            Tu nombre, teléfono y los datos que compartas sobre el inmueble o la
+            gestión que necesitas. Puedes visitar el catálogo sin registrarte.
+            También puede recogerse información básica de navegación para
+            mantener la página funcionando y protegerla.
           </p>
           <p>
-            El formulario prepara el mensaje en tu navegador. No crea una
-            cuenta, no publica tu propiedad y no guarda una solicitud en
-            Supabase. Al pulsar «Enviar por WhatsApp», se abre ese servicio con
-            el texto preparado; debes revisarlo y enviarlo allí para que
-            Marielys reciba la solicitud. WhatsApp puede tratar la información
-            del enlace al abrirlo, aunque todavía no hayas enviado el mensaje.
-          </p>
-          <p>
-            Vercel y los demás proveedores técnicos pueden registrar datos
-            necesarios para operar y proteger el servicio, como dirección IP,
-            fecha de acceso, navegador y errores. El panel privado de la
-            propietaria utiliza datos de autenticación y sesión.
-          </p>
-          <p>
-            No solicitamos documentos de identidad, datos bancarios ni datos
-            sensibles en el formulario. No incluyas información privada de
-            terceros ni una dirección exacta si no es necesaria. El servicio
-            está dirigido a personas mayores de edad; no se recaban
-            intencionalmente datos de menores. Si se detectan, se revisará su
-            eliminación o el tratamiento que corresponda legalmente.
+            No solicitamos datos bancarios, documentos de identidad ni
+            información sensible en el formulario. El servicio está dirigido a
+            personas mayores de edad.
           </p>
         </section>
         <section>
-          <h2>3. Finalidades y base legal</h2>
+          <h2>3. Para qué usamos tus datos</h2>
           <p>
-            Los datos se utilizan para responder consultas, conocer las
-            características de la propiedad, orientar sobre su venta o alquiler,
-            explicar condiciones, coordinar visitas y dar seguimiento a las
-            gestiones que solicites. Completar el formulario no supone un
-            contrato de intermediación ni una publicación automática.
+            Para responder tus preguntas, orientarte sobre una propiedad,
+            coordinar visitas y dar seguimiento a la gestión que solicites. Los
+            usamos con tu autorización o cuando sean necesarios para preparar o
+            cumplir un servicio solicitado por ti, o una obligación legal.
           </p>
           <p>
-            El tratamiento se basa en tu consentimiento y, cuando corresponda,
-            en medidas precontractuales que solicites, la ejecución de una
-            relación contractual o el cumplimiento de obligaciones legales. La
-            información técnica necesaria se utiliza para prestar y proteger el
-            servicio, sobre la base jurídica que corresponda a ese tratamiento.
-          </p>
-          <p>
-            La casilla del formulario no está marcada por defecto y autoriza
-            únicamente la atención de esa solicitud. No implica aceptar
-            publicidad no solicitada ni usos ajenos a la gestión. Cualquier
-            finalidad adicional que requiera consentimiento se consultará por
-            separado.
+            El formulario abre WhatsApp con un mensaje preparado: tú lo revisas
+            y lo envías. No publica tu propiedad automáticamente ni guarda tu
+            solicitud en esta página. Aceptar la política no significa aceptar
+            publicidad.
           </p>
         </section>
         <section>
-          <h2>4. Destinatarios, proveedores y servicios externos</h2>
+          <h2>4. Con quién se comparte la información</h2>
           <p>
-            No vendemos tus datos. Marielys y las personas que estén debidamente
-            autorizadas para atender una gestión podrán tratar solo la
-            información necesaria. Se utilizan proveedores tecnológicos como
-            Vercel para alojamiento, Supabase para el catálogo, fotografías y
-            autenticación de la propietaria, y WhatsApp para la comunicación que
-            tú inicias. Las solicitudes del formulario no se almacenan en
-            Supabase.
+            No vendemos tus datos. Solo se comparte la información necesaria
+            para atender tu solicitud, mantener la página y facilitar la
+            comunicación, o cuando lo exija la ley. Algunos servicios pueden
+            procesar información fuera de Ecuador, sujetos a las garantías
+            legales aplicables.
           </p>
           <p>
-            Algunas imágenes ambientales se cargan desde Unsplash. Los enlaces a{" "}
-            <a href={TIKTOK_URL} target="_blank" rel="noreferrer">
-              TikTok
-            </a>{" "}
-            y WhatsApp llevan a servicios externos, sujetos a sus condiciones y
-            políticas. Estos proveedores pueden tratar información fuera de
-            Ecuador según su infraestructura. Se observarán las garantías y
-            obligaciones aplicables a las transferencias internacionales.
-            También podrá comunicarse información cuando exista una obligación
-            legal o requerimiento válido de autoridad competente.
+            Si abres un servicio externo, como WhatsApp, también se aplicará su
+            propia política de privacidad.
           </p>
         </section>
         <section>
-          <h2>5. Cookies y almacenamiento del navegador</h2>
+          <h2>5. Cookies y navegación</h2>
           <p>
-            Actualmente esta web no incorpora Google Analytics, píxeles de Meta
-            ni cookies opcionales de medición o publicidad. Por eso no se
-            muestra un aviso para aceptar tecnologías publicitarias que no se
-            utilizan. La sesión del panel privado puede conservarse en el
-            almacenamiento local del navegador para mantener el acceso de la
-            propietaria.
-          </p>
-          <p>
-            Los campos del formulario se mantienen en la página mientras la
-            utilizas; la web no los guarda en cookies ni en almacenamiento
-            local. Tu navegador puede ofrecer autocompletar según su propia
-            configuración. Los servicios externos que abras tienen sus propias
-            prácticas. Si se añaden herramientas no necesarias que requieran
-            consentimiento, se actualizará esta política y se solicitará antes
-            de activarlas, con una forma de cambiar la decisión.
+            No utilizamos cookies publicitarias ni herramientas opcionales de
+            seguimiento. Solo se utiliza el almacenamiento necesario para el
+            funcionamiento y el acceso privado. Si se añaden funciones
+            opcionales que requieran tu permiso, se te informará antes de
+            activarlas y podrás cambiar tu decisión.
           </p>
         </section>
         <section>
-          <h2>6. Plazo de conservación</h2>
+          <h2>6. Durante cuánto tiempo conservamos tus datos</h2>
           <p>
-            Las consultas recibidas por WhatsApp se conservarán mientras sean
-            necesarias para atender tu proceso de compra, venta, alquiler o
-            asesoría y, cuando corresponda, durante los plazos exigidos por la
-            ley o para atender responsabilidades y reclamaciones. Después se
-            eliminarán o anonimizarán cuando proceda. Puedes solicitar la
-            eliminación de datos que ya no sean necesarios, sin perjuicio de las
-            obligaciones de conservación aplicables.
-          </p>
-          <p>
-            La web no mantiene una base de datos de solicitudes del formulario.
-            Los registros técnicos y copias de seguridad se rigen por la
-            finalidad de seguridad y operación, los plazos aplicables y las
-            condiciones de los proveedores.
+            Mientras sean necesarios para atender tu consulta o gestión y
+            durante el tiempo que exija la ley. Después se eliminarán o se
+            quitará la información que permita identificarte, cuando
+            corresponda.
           </p>
         </section>
         <section id="derechos">
-          <h2>7. Tus derechos y cómo ejercerlos</h2>
+          <h2>7. Tus derechos</h2>
           <p>
-            Puedes solicitar información, acceso, rectificación y actualización,
-            eliminación, oposición, portabilidad o suspensión del tratamiento,
-            así como ejercer el derecho a no ser objeto de decisiones basadas
-            únicamente en tratamientos automatizados, cuando corresponda. Esta
-            web no realiza decisiones automatizadas sobre la aprobación de
-            alquileres, ventas o financiamiento.
+            Puedes conocer qué datos tenemos, pedir una copia, corregirlos,
+            actualizarlos o solicitar su eliminación. También puedes oponerte a
+            su uso, pedir que se suspenda, solicitar su portabilidad o retirar
+            tu autorización, según corresponda. Retirarla no afecta el uso
+            legítimo realizado anteriormente.
           </p>
           <p>
-            Puedes retirar tu consentimiento en cualquier momento, sin afectar
-            la licitud del tratamiento anterior. Escribe al WhatsApp{" "}
-            {CONTACT_PHONE}, indica el derecho o consulta y los datos necesarios
-            para localizar tu solicitud. Solo se solicitará una verificación de
-            identidad proporcional cuando sea necesaria. La solicitud se
-            atenderá dentro de los plazos legales. Si consideras que tus
-            derechos no han sido atendidos, puedes acudir a la Superintendencia
-            de Protección de Datos Personales del Ecuador.
+            Escribe al WhatsApp {CONTACT_PHONE} y cuéntanos qué necesitas. Tu
+            solicitud se atenderá dentro de los plazos legales; solo se pedirá
+            verificar tu identidad cuando sea necesario. Si consideras que tus
+            derechos no fueron atendidos, puedes acudir a la Superintendencia de
+            Protección de Datos Personales del Ecuador.
           </p>
           {contact && (
             <a
@@ -205,31 +141,25 @@ export default function PrivacyPage() {
           )}
         </section>
         <section>
-          <h2>8. Seguridad y publicación de inmuebles</h2>
+          <h2>8. Cómo protegemos tu información</h2>
           <p>
-            Se aplican medidas técnicas y organizativas razonables, como
-            conexiones cifradas y acceso restringido al panel mediante la cuenta
-            autorizada de la propietaria. Ningún sistema garantiza seguridad
-            absoluta. No compartas contraseñas, documentos ni información
-            confidencial por el formulario.
+            Aplicamos medidas de seguridad y limitamos el acceso a tu
+            información a quienes la necesiten para atenderte. Ningún medio es
+            completamente infalible. Evita enviar documentos, contraseñas o
+            información confidencial en una consulta inicial.
           </p>
           <p>
-            Las fotografías de inmuebles se destinan a publicación y sus enlaces
-            son públicos. Ocultar un anuncio no revoca por sí solo las
-            direcciones de sus imágenes. No deben incluirse documentos, personas
-            identificables sin autorización ni datos privados. Antes de publicar
-            una propiedad recibida por consulta se revisará la información y la
-            autorización correspondiente.
+            Las fotos y los datos de los anuncios están destinados al público.
+            Antes de publicar tu propiedad se revisará contigo la información y
+            la autorización correspondiente.
           </p>
         </section>
         <section>
           <h2>9. Cambios en esta política</h2>
           <p>
-            Si cambian las funcionalidades, proveedores o finalidades del
-            tratamiento, se publicará la nueva versión con su fecha. Los cambios
-            que requieran una nueva autorización se informarán y gestionarán
-            antes de aplicar ese tratamiento. Puedes consultar siempre la
-            versión vigente en esta página.
+            Si cambia la forma en que usamos tus datos, actualizaremos esta
+            página y su fecha. Cuando haga falta una nueva autorización, te la
+            solicitaremos.
           </p>
         </section>
       </main>

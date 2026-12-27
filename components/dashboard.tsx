@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -21,6 +21,14 @@ import {
   ownerAuthIdentifier,
 } from "@/lib/owner-identity.mjs";
 import "./owner.css";
+import {
+  LOGIN_LIMIT_KEY,
+  LOGIN_LIMIT_EVENT,
+  readLoginLimit,
+  recordLoginFailure,
+  clearLoginFailures,
+  loginLimitStorage,
+} from "@/lib/browser-login-limit.mjs";
 
 const db = configured ? getSupabase() : null;
 const store = configured ? createOwnerStore() : null;
@@ -33,6 +41,46 @@ export function Dashboard() {
   const [username, setUsername] = useState(DEFAULT_OWNER_USERNAME);
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [lockedUntil, setLockedUntil] = useState(0);
+  const [now, setNow] = useState(0);
+  const submitting = useRef(false);
+  const handledLock = useRef(0);
+  const locked = lockedUntil > now;
+
+  useEffect(() => {
+    async function synchronize() {
+      const clock = Date.now();
+      const limit = readLoginLimit(loginLimitStorage(), clock);
+      setNow(clock);
+      setLockedUntil(limit.lockedUntil);
+      if (limit.lockedUntil > clock) {
+        setAuthorized(false);
+        setPassword("");
+        if (db && handledLock.current !== limit.lockedUntil) {
+          handledLock.current = limit.lockedUntil;
+          // Global refresh-token revocation requires an existing valid session.
+          const { data } = await db.auth.getSession();
+          if (data.session)
+            await db.auth.signOut({ scope: "global" }).catch(() => {});
+          await db.auth.signOut({ scope: "local" }).catch(() => {});
+        }
+      }
+    }
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === LOGIN_LIMIT_KEY || event.key === null)
+        void synchronize();
+    };
+    const onLocal = () => void synchronize();
+    void synchronize();
+    window.addEventListener("storage", onStorage);
+    window.addEventListener(LOGIN_LIMIT_EVENT, onLocal);
+    const timer = window.setInterval(onLocal, 1000);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener(LOGIN_LIMIT_EVENT, onLocal);
+    };
+  }, []);
 
   useEffect(() => {
     if (!db) return;
@@ -45,9 +93,15 @@ export function Dashboard() {
         } = await db!.auth.getSession();
         if (error) throw error;
         if (session) {
+          if (readLoginLimit(loginLimitStorage()).lockedUntil > Date.now())
+            return;
           const { data, error: ownerError } = await db!.rpc("is_site_owner");
           if (ownerError) throw ownerError;
-          if (active) setAuthorized(Boolean(data));
+          if (
+            active &&
+            readLoginLimit(loginLimitStorage()).lockedUntil <= Date.now()
+          )
+            setAuthorized(Boolean(data));
           if (!data) await db!.auth.signOut();
         }
       } catch {
@@ -74,7 +128,14 @@ export function Dashboard() {
 
   async function login(event: React.FormEvent) {
     event.preventDefault();
-    if (!db) return;
+    if (!db || submitting.current) return;
+    const limit = readLoginLimit(loginLimitStorage());
+    if (limit.lockedUntil > Date.now()) {
+      setLockedUntil(limit.lockedUntil);
+      setNow(Date.now());
+      return;
+    }
+    submitting.current = true;
     setBusy(true);
     setMessage("");
     try {
@@ -83,8 +144,22 @@ export function Dashboard() {
         password,
       });
       if (error) {
+        if (error.code === "invalid_credentials") {
+          const failure = recordLoginFailure(loginLimitStorage());
+          window.dispatchEvent(new Event(LOGIN_LIMIT_EVENT));
+          if (failure.lockedUntil > Date.now()) {
+            setLockedUntil(failure.lockedUntil);
+            setNow(Date.now());
+            setPassword("");
+            setMessage("");
+          } else
+            setMessage(
+              `Usuario o contraseña incorrectos. Te ${3 - failure.failures === 1 ? "queda 1 intento" : `quedan ${3 - failure.failures} intentos`} antes de una pausa de 15 minutos en este navegador.`,
+            );
+          return;
+        }
         setMessage(
-          "No pudimos ingresar. Revisa tu usuario y contraseña e inténtalo otra vez.",
+          "No pudimos ingresar. Espera un momento y vuelve a intentarlo. Los problemas de conexión no cuentan como contraseña incorrecta.",
         );
         return;
       }
@@ -97,6 +172,13 @@ export function Dashboard() {
         return;
       }
       setPassword("");
+      if (readLoginLimit(loginLimitStorage()).lockedUntil > Date.now()) {
+        await db.auth.signOut({ scope: "global" });
+        window.dispatchEvent(new Event(LOGIN_LIMIT_EVENT));
+        return;
+      }
+      clearLoginFailures(loginLimitStorage());
+      window.dispatchEvent(new Event(LOGIN_LIMIT_EVENT));
       setAuthorized(true);
     } catch {
       setMessage(
@@ -104,6 +186,7 @@ export function Dashboard() {
       );
     } finally {
       setBusy(false);
+      submitting.current = false;
     }
   }
   async function logout() {
@@ -197,7 +280,7 @@ export function Dashboard() {
                   required
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  disabled={busy || !configured}
+                  disabled={busy || !configured || locked}
                 />
               </label>
               <label className="form-field">
@@ -210,7 +293,7 @@ export function Dashboard() {
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    disabled={busy || !configured}
+                    disabled={busy || !configured || locked}
                   />
                   <button
                     type="button"
@@ -229,6 +312,18 @@ export function Dashboard() {
                   {message}
                 </p>
               )}
+              {locked && (
+                <p className="notice" role="alert">
+                  Se alcanzaron 3 intentos fallidos. El acceso está en pausa en
+                  este navegador. Podrás volver a intentar en{" "}
+                  {Math.floor(Math.ceil((lockedUntil - now) / 1000) / 60)}:
+                  {String(Math.ceil((lockedUntil - now) / 1000) % 60).padStart(
+                    2,
+                    "0",
+                  )}
+                  .
+                </p>
+              )}
               {!configured && (
                 <div className="owner-setup-note" role="status">
                   <LockKeyhole size={19} />
@@ -241,11 +336,15 @@ export function Dashboard() {
               <button
                 className="button owner-login-submit"
                 type="submit"
-                disabled={busy || !configured}
+                disabled={busy || !configured || locked}
               >
                 {busy ? "Ingresando…" : "Entrar a mis inmuebles"}
                 <ArrowRight size={20} />
               </button>
+              <p className="owner-login-help">
+                Tras 3 intentos fallidos, este navegador espera 15 minutos. La
+                pausa se aplica únicamente a este navegador.
+              </p>
               <p className="owner-login-help">
                 ¿No puedes ingresar? Contacta al administrador de la página para
                 recuperar tu acceso.

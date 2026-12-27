@@ -109,7 +109,9 @@ export default function PrivacyPage() {
           <p>
             No utilizamos cookies publicitarias ni herramientas opcionales de
             seguimiento. Solo se utiliza el almacenamiento necesario para el
-            funcionamiento y el acceso privado. Si se añaden funciones
+            funcionamiento y el acceso privado. El panel puede recordar los
+            intentos de acceso y la fecha de la copia de seguridad confirmada en
+            ese navegador, sin guardar la contraseña. Si se añaden funciones
             opcionales que requieran tu permiso, se te informará antes de
             activarlas y podrás cambiar tu decisión.
           </p>

@@ -12,10 +12,12 @@
     "test:identity": "node --test scripts/owner-identity.test.mjs",
     "test:admin-access": "node --test scripts/admin-access.test.mjs",
     "test:catalog": "node --test scripts/catalog-utils.test.mjs scripts/sale-and-inquiry.test.mjs",
-    "test:sales-fixture": "playwright test --config playwright.sales.config.ts"
+    "test:sales-fixture": "playwright test --config playwright.sales.config.ts",
+    "test:security-backup": "node --test scripts/browser-login-limit.test.mjs scripts/owner-backup.test.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.0",
+    "fflate": "^0.8.4",
     "lucide-react": "^0.468.0",
     "next": "^16.5.3",
     "react": "^19.0.0",

@@ -3,6 +3,7 @@ import { WHATSAPP_NUMBER } from "./site";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+export const SUPABASE_PROJECT_URL = url || "";
 export const configured = Boolean(url && key);
 let browserClient: ReturnType<typeof createClient> | undefined;
 export function getSupabase() {

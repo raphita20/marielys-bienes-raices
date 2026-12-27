@@ -25,6 +25,7 @@ import { money, type Property } from "@/lib/supabase";
 import type { OwnerStore } from "@/lib/owner-store";
 import { countLabel } from "@/lib/catalog-utils.mjs";
 import { propertyOperation, priceSuffix } from "@/lib/property-operations.mjs";
+import { OwnerBackup } from "./owner-backup";
 
 export const emptyProperty = (): Property => ({
   id: crypto.randomUUID(),
@@ -252,6 +253,12 @@ export function OwnerWorkspace({
                 <Plus size={22} /> Agregar inmueble
               </button>
             </section>
+            <OwnerBackup
+              store={store}
+              preview={preview}
+              onBusyChange={setBusy}
+              onRestored={refresh}
+            />
             <section
               className="owner-stat-grid"
               aria-label="Resumen de inmuebles"

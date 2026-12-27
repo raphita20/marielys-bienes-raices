@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { OwnerWorkspace } from "./owner-workspace";
 import type { OwnerStore } from "@/lib/owner-store";
 import type { Property } from "@/lib/supabase";
+import { catalogSnapshot, photoDigest } from "@/lib/owner-backup.mjs";
 import "./owner.css";
 
 function createPreviewStore(): OwnerStore & { dispose(): void } {
@@ -94,6 +95,43 @@ function createPreviewStore(): OwnerStore & { dispose(): void } {
     },
     imageUrl(path) {
       return path === "example-cover" ? image : (objects.get(path) ?? "");
+    },
+    async readPhoto(path) {
+      const source = path === "example-cover" ? image : objects.get(path);
+      if (!source) throw new Error("No se encontró la foto de demostración.");
+      const response = await fetch(source);
+      if (!response.ok)
+        throw new Error("No se pudo descargar la foto de demostración.");
+      return response.blob();
+    },
+    async restorePhoto(path, file, digest) {
+      const existing = path === "example-cover" ? image : objects.get(path);
+      if (existing) {
+        const response = await fetch(existing);
+        if (
+          response.ok &&
+          (await photoDigest(new Uint8Array(await response.arrayBuffer()))) ===
+            digest
+        )
+          return { path, created: false };
+      }
+      const target = existing ? `recovered/${crypto.randomUUID()}.jpg` : path;
+      objects.set(target, URL.createObjectURL(file));
+      return { path: target, created: true };
+    },
+    async restoreProperties(properties, hideOthers, expectedCatalog) {
+      if (
+        catalogSnapshot([...records.values()]) !==
+        catalogSnapshot(expectedCatalog)
+      )
+        throw new Error("El catálogo cambió durante la recuperación.");
+      for (const property of properties)
+        records.set(property.id, clone(property));
+      if (hideOthers) {
+        const ids = new Set(properties.map((property) => property.id));
+        for (const [id, property] of records)
+          if (!ids.has(id)) records.set(id, { ...property, published: false });
+      }
     },
     dispose() {
       for (const url of objects.values()) URL.revokeObjectURL(url);

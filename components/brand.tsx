@@ -7,7 +7,7 @@ export function Brand() {
         M<span />C
       </span>
       <span className="brand-copy">
-        MARIELYS CARVAJAL<small>BIENES & RAÍCES</small>
+        MARIELYS CARVAJAL<small>BIENES RAÍCES</small>
       </span>
     </Link>
   );

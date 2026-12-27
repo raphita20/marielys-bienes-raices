@@ -1,4 +1,16 @@
-# Marielys Carvajal · Bienes y Raíces
+# Marielys Carvajal · Bienes Raíces
+
+## Opiniones, identidad y navegación de fotografías
+
+- La marca visible, los títulos, los metadatos y la imagen compartida utilizan **Bienes Raíces**, sin conjunción. No se reescriben textos ni fotografías de los inmuebles existentes.
+- El campo de usuario de `/admin` se inicia vacío y usa un ejemplo genérico, sin mostrar el identificador de la propietaria. Un gestor de contraseñas del propio navegador todavía puede rellenar credenciales que el usuario haya guardado; ocultar el nombre no reemplaza la autenticación.
+- Las tarjetas públicas tienen controles manuales anterior/siguiente y contador de foto en la esquina superior derecha. No avanzan automáticamente. Los botones son independientes de los enlaces de la tarjeta, para no abrir una publicación al pasar de foto. Una sola imagen muestra contador sin flechas; sin imágenes se conserva el marcador de posición.
+- `supabase/migrations/007_client_reviews.sql` crea el muro de opiniones y `008_review_comment_limit.sql` ajusta el máximo solicitado: nombre (2–60 caracteres), estrellas (1–5), comentario (10–350 caracteres) y fecha. El visitante acepta la publicación; no se piden correo, teléfono ni registro. Se muestran como aportes de visitantes, sin afirmar que la contratación esté verificada. No se usa `aggregateRating` ni se inventan valoraciones para buscadores.
+- Solo la propietaria puede eliminar opiniones, con confirmación. No hay permisos de actualización ni controles para editar opiniones. Las inserciones directas están deshabilitadas; la función pública valida campos y serializa los envíos. Incluye un intervalo global de 30 segundos, un máximo de 100 envíos/día y comprobación de duplicados durante 24 horas; un registro privado de límites impide que eliminar opiniones reinicie esos límites. El formulario incluye un campo señuelo. **No equivale a CAPTCHA ni garantiza impedir spam dirigido**: alguien podría consumir el cupo público. No se almacenan IP, identificadores de dispositivo ni cookies adicionales para opinar. No se contratan servicios ni planes de pago.
+- El listado carga 12 opiniones por página y permite ver más. Las opiniones se publican al enviarlas (sin aprobación previa) y la administradora puede retirarlas. La política de privacidad explica su publicación y retirada.
+- Los 13 ejemplos ficticios de `lib/review-examples.ts` se muestran **solo en la demostración administrativa** `/admin/vista-previa`, identificados individualmente y en el aviso de sección. No se insertan en la base ni se presentan como clientes reales. El muro público comienza vacío hasta recibir opiniones auténticas.
+- Las copias ZIP actuales respaldan inmuebles y fotos, **no el muro de opiniones**. No confundir la recuperación del catálogo con la recuperación completa de la base.
+- Pruebas: `npx playwright test tests/reviews-and-gallery.spec.ts`; `supabase/tests/007_client_reviews.test.sql` comprueba límites y permisos en una transacción que se revierte. Las pruebas de envío del navegador interceptan el servicio y nunca publican opiniones ficticias reales.
 
 Web de venta y alquiler de inmuebles administrada por Marielys Carvajal. Next.js, React, TypeScript y Supabase. Catálogo sin registro público, una única cuenta propietaria del panel privado en `/admin`, fotos en Storage y autorización en PostgreSQL con RLS.
 

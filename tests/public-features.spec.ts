@@ -5,7 +5,7 @@ test("location search, contacts and privacy work on mobile", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Marielys Carvajal | Bienes & Raíces");
+  await expect(page).toHaveTitle("Marielys Carvajal | Bienes Raíces");
   await expect(
     page.locator('link[rel="icon"][type="image/svg+xml"]'),
   ).toHaveAttribute("href", /\/icon\.svg/);

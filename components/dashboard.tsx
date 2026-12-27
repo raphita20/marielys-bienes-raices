@@ -16,10 +16,7 @@ import { Brand } from "./brand";
 import { OwnerWorkspace } from "./owner-workspace";
 import { configured, getSupabase } from "@/lib/supabase";
 import { createOwnerStore } from "@/lib/owner-store";
-import {
-  DEFAULT_OWNER_USERNAME,
-  ownerAuthIdentifier,
-} from "@/lib/owner-identity.mjs";
+import { ownerAuthIdentifier } from "@/lib/owner-identity.mjs";
 import "./owner.css";
 import {
   LOGIN_LIMIT_KEY,
@@ -38,7 +35,7 @@ export function Dashboard() {
   const [authorized, setAuthorized] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
-  const [username, setUsername] = useState(DEFAULT_OWNER_USERNAME);
+  const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [lockedUntil, setLockedUntil] = useState(0);
@@ -179,6 +176,7 @@ export function Dashboard() {
       }
       clearLoginFailures(loginLimitStorage());
       window.dispatchEvent(new Event(LOGIN_LIMIT_EVENT));
+      setUsername("");
       setAuthorized(true);
     } catch {
       setMessage(
@@ -196,6 +194,8 @@ export function Dashboard() {
       const { error } = await db!.auth.signOut();
       if (error) throw error;
       setAuthorized(false);
+      setUsername("");
+      setPassword("");
       setMessage("");
     } catch {
       setMessage("No pudimos cerrar la sesión. Inténtalo nuevamente.");
@@ -246,7 +246,7 @@ export function Dashboard() {
             </li>
           </ul>
           <span className="owner-signature">
-            Marielys Carvajal <small>BIENES & RAÍCES</small>
+            Marielys Carvajal <small>BIENES RAÍCES</small>
           </span>
         </aside>
         <section className="owner-login-panel" aria-labelledby="login-title">
@@ -272,7 +272,7 @@ export function Dashboard() {
                   autoCapitalize="none"
                   autoCorrect="off"
                   spellCheck={false}
-                  placeholder="marielysc"
+                  placeholder="Escribe tu usuario"
                   minLength={3}
                   maxLength={32}
                   pattern="[a-zA-Z][a-zA-Z0-9_]{2,31}"

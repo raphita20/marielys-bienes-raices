@@ -61,6 +61,7 @@ test("public pages do not advertise the admin while direct private access still 
   const propertyPath = await page
     .locator(".property-card")
     .first()
+    .locator(".property-body")
     .getAttribute("href");
   expect(propertyPath).toBeTruthy();
   for (const path of [

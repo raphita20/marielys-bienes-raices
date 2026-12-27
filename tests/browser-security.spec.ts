@@ -83,6 +83,7 @@ test("three simulated failures lock this browser for 15 minutes and survive relo
   const requests = await mockAuth(context);
   await page.clock.install();
   await page.goto("/admin");
+  await page.getByLabel("Tu usuario", { exact: true }).fill("marielysc");
   const other = await context.newPage();
   await other.goto("/admin");
   const button = page.getByRole("button", { name: "Entrar a mis inmuebles" });
@@ -118,6 +119,7 @@ test("successful authorization resets failures and an active tab closes on a bro
 }) => {
   const requests = await mockAuth(context, true);
   await page.goto("/admin");
+  await page.getByLabel("Tu usuario", { exact: true }).fill("marielysc");
   await page.evaluate(
     (key) =>
       localStorage.setItem(

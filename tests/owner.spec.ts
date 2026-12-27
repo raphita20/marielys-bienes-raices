@@ -51,7 +51,7 @@ test("shows a readable private login without granting demo access to real record
     page.getByRole("button", { name: "Entrar a mis inmuebles" }),
   ).toBeVisible();
   await expect(page.getByLabel("Tu usuario", { exact: true })).toHaveValue(
-    "marielysc",
+    "",
   );
   await expect(page.getByLabel("Tu usuario", { exact: true })).toHaveAttribute(
     "type",

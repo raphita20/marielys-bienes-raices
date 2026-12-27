@@ -99,7 +99,7 @@ export default async function PropertyShareImage({
             color: "#7e3547",
           }}
         >
-          MARIELYS CARVAJAL · BIENES Y RAÍCES
+          MARIELYS CARVAJAL · BIENES RAÍCES
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 22, color: "#494144" }}>

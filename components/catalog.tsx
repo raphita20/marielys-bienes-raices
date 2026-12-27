@@ -22,7 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { Brand } from "./brand";
-import { money, photoUrl, whatsapp, type Property } from "@/lib/supabase";
+import { money, whatsapp, type Property } from "@/lib/supabase";
 import {
   countLabel,
   formatCity,
@@ -38,6 +38,8 @@ import {
   propertyOperation,
 } from "@/lib/property-operations.mjs";
 import { OwnerInquiry } from "./owner-inquiry";
+import { CardGallery } from "./card-gallery";
+import { ReviewsWall } from "./reviews-wall";
 
 export function Catalog({
   properties,
@@ -110,6 +112,9 @@ export function Catalog({
             </Link>
             <a href="#nosotros" onClick={() => setMenu(false)}>
               Sobre Marielys
+            </a>
+            <a href="#opiniones" onClick={() => setMenu(false)}>
+              Opiniones
             </a>
             <a href="#propietarios" onClick={() => setMenu(false)}>
               Publica tu propiedad
@@ -361,28 +366,9 @@ export function Catalog({
             ) : (
               <div className="property-grid">
                 {filtered.map((p) => (
-                  <Link
-                    className="property-card"
-                    key={p.id}
-                    href={`/inmuebles/${p.id}`}
-                  >
-                    <div className="property-image">
-                      {p.photos[0] ? (
-                        <img
-                          src={photoUrl(p.photos[0])}
-                          alt={propertyTitle(p)}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <House size={48} />
-                      )}
-                      <span
-                        className={`status ${p.status !== "Disponible" ? "muted" : ""}`}
-                      >
-                        {p.status}
-                      </span>
-                    </div>
-                    <div className="property-body">
+                  <article className="property-card" key={p.id}>
+                    <CardGallery property={p} />
+                    <Link className="property-body" href={`/inmuebles/${p.id}`}>
                       <span className="property-location">
                         <MapPin size={13} />
                         {p.neighborhood ? `${p.neighborhood}, ` : ""}
@@ -421,13 +407,14 @@ export function Catalog({
                         </strong>
                         <ArrowUpRight size={20} />
                       </div>
-                    </div>
-                  </Link>
+                    </Link>
+                  </article>
                 ))}
               </div>
             )}
           </div>
         </section>
+        <ReviewsWall />
         <OwnerInquiry />
         <section className="about-section" id="nosotros">
           <div className="container about-grid">
@@ -573,7 +560,7 @@ export function Catalog({
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} Marielys Carvajal · Bienes y Raíces
+            © {new Date().getFullYear()} Marielys Carvajal · Bienes Raíces
           </span>
           <div className="footer-legal">
             <Link href="/privacidad">Aviso de privacidad</Link>

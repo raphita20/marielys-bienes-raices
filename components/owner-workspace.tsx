@@ -26,6 +26,7 @@ import type { OwnerStore } from "@/lib/owner-store";
 import { countLabel } from "@/lib/catalog-utils.mjs";
 import { propertyOperation, priceSuffix } from "@/lib/property-operations.mjs";
 import { OwnerBackup } from "./owner-backup";
+import { ReviewsWall } from "./reviews-wall";
 
 export const emptyProperty = (): Property => ({
   id: crypto.randomUUID(),
@@ -508,6 +509,7 @@ export function OwnerWorkspace({
             </aside>
           </>
         )}
+        {!editing && <ReviewsWall admin preview={preview} />}
       </main>
       <footer className="owner-footer">
         Marielys Carvajal · Tu catálogo, siempre contigo.

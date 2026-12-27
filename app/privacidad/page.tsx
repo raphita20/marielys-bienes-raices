@@ -44,9 +44,9 @@ export default function PrivacyPage() {
         <section>
           <h2>1. Quién cuida tus datos</h2>
           <p>
-            Marielys Carvajal — Bienes &amp; Raíces, en Portoviejo, Manabí,
-            Ecuador, es la responsable de tu información. Para cualquier
-            consulta sobre privacidad, escribe por WhatsApp al{" "}
+            Marielys Carvajal — Bienes Raíces, en Portoviejo, Manabí, Ecuador,
+            es la responsable de tu información. Para cualquier consulta sobre
+            privacidad, escribe por WhatsApp al{" "}
             <a href={contact ?? "#derechos"} target="_blank" rel="noreferrer">
               {CONTACT_PHONE}
             </a>{" "}
@@ -83,10 +83,21 @@ export default function PrivacyPage() {
             que nos correspondan.
           </p>
           <p>
-            El formulario abre WhatsApp con un mensaje preparado: tú lo revisas
-            y lo envías. No publica tu propiedad automáticamente ni guarda tu
-            solicitud en esta página. Aceptar la política no significa aceptar
-            publicidad.
+            El formulario de inmuebles abre WhatsApp con un mensaje preparado:
+            tú lo revisas y lo envías. No publica tu propiedad automáticamente
+            ni guarda tu solicitud en esta página. Aceptar la política no
+            significa aceptar publicidad.
+          </p>
+          <p>
+            Si dejas una opinión, guardamos y publicamos el nombre que indiques,
+            tu valoración de 1 a 5 estrellas, el comentario y la fecha, con tu
+            autorización. No pedimos correo ni teléfono para opinar. Esta
+            información es visible para cualquier visitante y puede ser
+            encontrada por buscadores; evita incluir información privada.
+            Conservamos la opinión mientras siga publicada o hasta que solicites
+            su retirada. Puedes pedir su eliminación o retirar tu autorización
+            escribiendo a Marielys. La administradora puede eliminar opiniones,
+            pero no modificar sus textos ni valoraciones.
           </p>
         </section>
         <section>
@@ -187,7 +198,7 @@ export default function PrivacyPage() {
         </section>
       </main>
       <footer className="container footer-bottom">
-        <span>Marielys Carvajal · Bienes &amp; Raíces</span>
+        <span>Marielys Carvajal · Bienes Raíces</span>
         <Link href="/">Volver al inicio</Link>
       </footer>
     </>

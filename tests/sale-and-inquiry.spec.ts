@@ -151,6 +151,15 @@ test("privacy describes Marielys and actual practices, not the example business"
   expect(text).toContain("Marielys Carvajal");
   expect(text).toContain("Portoviejo, Manabí, Ecuador");
   expect(text).toContain("Superintendencia de Protección de Datos Personales");
+  expect(text).toContain(
+    "se rige por la Ley Orgánica de Protección de Datos Personales",
+  );
+  expect(text).not.toMatch(
+    /puedes acudir|plazos legales|garantías legales|obligación legal/,
+  );
+  await expect(
+    page.locator('a[href="https://servicios.spdp.gob.ec/solicitud"]'),
+  ).toBeVisible();
   expect(text).toContain("No utilizamos cookies publicitarias");
   expect(text).not.toMatch(
     /Supabase|Vercel|Unsplash|Google Analytics|píxeles de Meta|almacenamiento local|autenticación/,

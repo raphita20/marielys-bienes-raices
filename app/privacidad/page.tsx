@@ -35,9 +35,11 @@ export default function PrivacyPage() {
         </p>
         <p>
           Tu información se utiliza para atenderte y acompañarte en la compra,
-          venta o alquiler de un inmueble. Aquí te explicamos cómo la cuidamos y
-          qué puedes solicitar, de acuerdo con la Ley Orgánica de Protección de
-          Datos Personales del Ecuador.
+          venta o alquiler de un inmueble. El uso de tus datos en esta página se
+          rige por la Ley Orgánica de Protección de Datos Personales del
+          Ecuador, su reglamento y las disposiciones aplicables de la
+          Superintendencia de Protección de Datos Personales. Aquí te explicamos
+          cómo los cuidamos y qué puedes solicitar.
         </p>
         <section>
           <h2>1. Quién cuida tus datos</h2>
@@ -64,6 +66,12 @@ export default function PrivacyPage() {
             información sensible en el formulario. El servicio está dirigido a
             personas mayores de edad.
           </p>
+          <p>
+            Los campos marcados con * permiten atender tu solicitud; los demás
+            son opcionales. Si los datos de contacto faltan o son incorrectos,
+            puede que no podamos responderte. Puedes consultar el catálogo sin
+            completar el formulario.
+          </p>
         </section>
         <section>
           <h2>3. Para qué usamos tus datos</h2>
@@ -71,7 +79,8 @@ export default function PrivacyPage() {
             Para responder tus preguntas, orientarte sobre una propiedad,
             coordinar visitas y dar seguimiento a la gestión que solicites. Los
             usamos con tu autorización o cuando sean necesarios para preparar o
-            cumplir un servicio solicitado por ti, o una obligación legal.
+            cumplir un servicio solicitado por ti, o atender las obligaciones
+            que nos correspondan.
           </p>
           <p>
             El formulario abre WhatsApp con un mensaje preparado: tú lo revisas
@@ -85,9 +94,10 @@ export default function PrivacyPage() {
           <p>
             No vendemos tus datos. Solo se comparte la información necesaria
             para atender tu solicitud, mantener la página y facilitar la
-            comunicación, o cuando lo exija la ley. Algunos servicios pueden
-            procesar información fuera de Ecuador, sujetos a las garantías
-            legales aplicables.
+            comunicación, además de atender requerimientos de las autoridades
+            cuando corresponda. Algunos servicios pueden procesar información
+            fuera de Ecuador. Estas comunicaciones deben mantener la protección
+            de tus datos y respetar tus derechos.
           </p>
           <p>
             Si abres un servicio externo, como WhatsApp, también se aplicará su
@@ -107,10 +117,10 @@ export default function PrivacyPage() {
         <section>
           <h2>6. Durante cuánto tiempo conservamos tus datos</h2>
           <p>
-            Mientras sean necesarios para atender tu consulta o gestión y
-            durante el tiempo que exija la ley. Después se eliminarán o se
-            quitará la información que permita identificarte, cuando
-            corresponda.
+            Mientras sean necesarios para atender tu consulta o gestión. Si
+            existe una obligación de conservarlos durante más tiempo, se
+            mantendrán únicamente para ese fin. Después se eliminarán o se
+            quitará la información que permita identificarte.
           </p>
         </section>
         <section id="derechos">
@@ -118,16 +128,26 @@ export default function PrivacyPage() {
           <p>
             Puedes conocer qué datos tenemos, pedir una copia, corregirlos,
             actualizarlos o solicitar su eliminación. También puedes oponerte a
-            su uso, pedir que se suspenda, solicitar su portabilidad o retirar
-            tu autorización, según corresponda. Retirarla no afecta el uso
-            legítimo realizado anteriormente.
+            su uso, pedir que se suspenda, solicitar tus datos para llevarlos a
+            otro servicio o retirar tu autorización, según corresponda.
+            Retirarla no cambia el uso autorizado que ya se haya realizado. No
+            tomamos decisiones sobre ti basadas únicamente en procesos
+            automáticos.
           </p>
           <p>
             Escribe al WhatsApp {CONTACT_PHONE} y cuéntanos qué necesitas. Tu
-            solicitud se atenderá dentro de los plazos legales; solo se pedirá
-            verificar tu identidad cuando sea necesario. Si consideras que tus
-            derechos no fueron atendidos, puedes acudir a la Superintendencia de
-            Protección de Datos Personales del Ecuador.
+            solicitud es gratuita y se atenderá dentro del plazo previsto para
+            cada derecho. Solo se pedirá verificar tu identidad cuando sea
+            necesario. El contacto directo con Marielys no limita tu derecho a
+            presentar una reclamación mediante el{" "}
+            <a
+              href="https://servicios.spdp.gob.ec/solicitud"
+              target="_blank"
+              rel="noreferrer"
+            >
+              formulario oficial de la autoridad de protección de datos
+            </a>
+            .
           </p>
           {contact && (
             <a

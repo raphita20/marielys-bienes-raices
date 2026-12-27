@@ -5,6 +5,7 @@ test("location search, contacts and privacy work on mobile", async ({
   page,
 }) => {
   await page.goto("/");
+  await expect(page).toHaveTitle("Bienes y Raíces - Marielys Carvajal");
   const search = page.getByLabel("Buscar por ciudad o sector");
   const results = page.locator("#busqueda-resultados a[href^='/inmuebles/']");
   let count = 0;

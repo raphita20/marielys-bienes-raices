@@ -5,7 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { SITE_NAME, SITE_URL, TIKTOK_URL, WHATSAPP_NUMBER } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Alquileres en Portoviejo | Marielys Carvajal" },
+  title: { absolute: "Bienes y Raíces - Marielys Carvajal" },
   description:
     "Casas y departamentos en alquiler en Portoviejo. Consulta fotos, precios y características, y recibe atención directa de Marielys Carvajal por WhatsApp.",
   alternates: { canonical: SITE_URL },

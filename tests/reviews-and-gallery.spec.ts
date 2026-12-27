@@ -39,6 +39,11 @@ test("card arrows change photos without opening a listing", async ({
     })
     .first();
   await expect(card).toBeVisible();
+  const nextArrow = card.getByRole("button", { name: "Foto siguiente" });
+  await expect(nextArrow).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(nextArrow).toHaveCSS("border-top-width", "0px");
+  await expect(nextArrow).toHaveCSS("width", "44px");
+  await expect(nextArrow.locator("svg")).toHaveAttribute("stroke-width", "1.5");
   await card.scrollIntoViewIfNeeded();
   const image = card.locator(".property-image img");
   const first = await image.getAttribute("src");

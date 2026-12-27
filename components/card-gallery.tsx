@@ -52,7 +52,7 @@ export function CardGallery({ property: p }: { property: Property }) {
               setIndex((current - 1 + p.photos.length) % p.photos.length)
             }
           >
-            <ChevronLeft size={21} />
+            <ChevronLeft size={24} strokeWidth={1.5} />
           </button>
           <button
             type="button"
@@ -60,7 +60,7 @@ export function CardGallery({ property: p }: { property: Property }) {
             aria-label="Foto siguiente"
             onClick={() => setIndex((current + 1) % p.photos.length)}
           >
-            <ChevronRight size={21} />
+            <ChevronRight size={24} strokeWidth={1.5} />
           </button>
         </>
       )}

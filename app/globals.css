@@ -399,14 +399,28 @@ em {
   transform: translateY(-50%);
   width: 44px;
   height: 44px;
-  border: 1px solid #ffffffa6;
-  background: #fffaf4f2;
-  color: var(--wine);
-  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  box-shadow: 0 3px 12px #24212226;
   cursor: pointer;
+}
+.card-photo-arrow::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 8px;
+  background: #24212240;
+  backdrop-filter: blur(2px);
+  transition: background 160ms ease;
+}
+.card-photo-arrow svg {
+  position: relative;
+  filter: drop-shadow(0 1px 2px #0009);
+  pointer-events: none;
 }
 .card-photo-arrow.previous {
   left: 10px;
@@ -414,9 +428,13 @@ em {
 .card-photo-arrow.next {
   right: 10px;
 }
-.card-photo-arrow:hover {
-  background: var(--wine);
-  color: #fff;
+.card-photo-arrow:focus-visible::before {
+  background: #24212299;
+}
+@media (hover: hover) {
+  .card-photo-arrow:hover::before {
+    background: #24212280;
+  }
 }
 .reviews-section {
   scroll-margin-top: 30px;

@@ -11,7 +11,7 @@ begin
     if SQLERRM = 'Invalid review accepted' then raise; end if;
   end;
   begin
-    perform public.submit_client_review('Ejemplo de prueba', 4, repeat('x',351));
+    perform public.submit_client_review('Ejemplo de prueba', 4, repeat('x',201));
     raise exception 'Oversized review accepted';
   exception when raise_exception then
     if SQLERRM = 'Oversized review accepted' then raise; end if;

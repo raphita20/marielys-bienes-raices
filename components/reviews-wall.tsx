@@ -264,14 +264,14 @@ export function ReviewsWall({
               value={comment}
               onChange={(e) => setComment(e.target.value)}
               minLength={10}
-              maxLength={350}
+              maxLength={200}
               rows={4}
               required
               disabled={busy}
               placeholder="¿Qué valoraste de la atención o qué podríamos mejorar?"
             />
             <span className="review-character-count">
-              {comment.length}/350 caracteres
+              {comment.length}/200 caracteres
             </span>
           </label>
           <label className="review-trap" aria-hidden="true">

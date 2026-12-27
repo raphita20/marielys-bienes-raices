@@ -94,8 +94,8 @@ test("public reviews require consent and send only name, stars and comment; no r
     name: "Tu experiencia también cuenta.",
   });
   await expect(wall).toContainText("Aún no hay opiniones");
-  await expect(wall.locator("textarea")).toHaveAttribute("maxlength", "350");
-  await expect(wall).toContainText("0/350 caracteres");
+  await expect(wall.locator("textarea")).toHaveAttribute("maxlength", "200");
+  await expect(wall).toContainText("0/200 caracteres");
   await wall
     .getByLabel("Tu nombre", { exact: true })
     .fill("Visitante de prueba");

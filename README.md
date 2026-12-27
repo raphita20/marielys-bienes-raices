@@ -2,6 +2,8 @@
 
 ## Opiniones, identidad y navegación de fotografías
 
+La galería de las tarjetas carga y decodifica la foto seleccionada en un elemento independiente antes de mostrarla. Conserva la foto y el contador anteriores durante la carga, bloquea toques simultáneos y permite reintentar si falla o tarda más de 15 segundos. Después del primer cambio precarga solo las fotos vecinas. La portada inicial conserva carga diferida. Las pruebas de navegador comprueban cambios de píxeles, cargas lentas y errores, no solo cambios de URL.
+
 - La marca visible, los títulos, los metadatos y la imagen compartida utilizan **Bienes Raíces**, sin conjunción. No se reescriben textos ni fotografías de los inmuebles existentes.
 - El campo de usuario de `/admin` se inicia vacío y usa un ejemplo genérico, sin mostrar el identificador de la propietaria. Un gestor de contraseñas del propio navegador todavía puede rellenar credenciales que el usuario haya guardado; ocultar el nombre no reemplaza la autenticación.
 - Las tarjetas públicas tienen controles manuales anterior/siguiente y contador de foto en la esquina superior derecha. No avanzan automáticamente. Los botones son independientes de los enlaces de la tarjeta, para no abrir una publicación al pasar de foto. Una sola imagen muestra contador sin flechas; sin imágenes se conserva el marcador de posición.

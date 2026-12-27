@@ -52,6 +52,14 @@ test("card arrows change photos without opening a listing", async ({
   const url = page.url();
   await card.getByRole("button", { name: "Foto siguiente" }).click();
   await expect(count).toHaveText(`2/${total}`);
+  await expect
+    .poll(() =>
+      image.evaluate(
+        (element: HTMLImageElement) =>
+          element.complete && element.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
   expect(await image.getAttribute("src")).not.toBe(first);
   expect(page.url()).toBe(url);
   await card.getByRole("button", { name: "Foto anterior" }).click();
@@ -62,6 +70,137 @@ test("card arrows change photos without opening a listing", async ({
   await card.screenshot({ path: testInfo.outputPath("card-gallery.png") });
   await card.locator(".property-body").click();
   await expect(page).toHaveURL(/\/inmuebles\//);
+});
+
+test("gallery keeps the visible photo and counter together during a slow load", async ({
+  page,
+}) => {
+  let hold = false;
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route(
+    "**/storage/v1/object/public/property-photos/**",
+    async (route) => {
+      const delayed = hold;
+      if (delayed) await gate;
+      await route.fulfill({
+        contentType: "image/svg+xml",
+        body: `<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="${delayed ? "#2457cc" : "#cd3848"}"/></svg>`,
+      });
+    },
+  );
+  await page.goto("/alquileres");
+  const card = page
+    .locator(".property-card")
+    .filter({
+      has: page.getByRole("button", { name: "Foto siguiente", exact: true }),
+    })
+    .first();
+  await card.scrollIntoViewIfNeeded();
+  const current = card.locator(".card-photo-current");
+  await expect
+    .poll(() =>
+      current.evaluate(
+        (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+  // Sample only image pixels, excluding the overlaid arrows/loading message.
+  const pixels = async () => {
+    const bounds = (await current.boundingBox())!;
+    return page.screenshot({
+      clip: {
+        x: bounds.x + bounds.width / 2 - 5,
+        y: bounds.y + bounds.height / 2 - 5,
+        width: 10,
+        height: 10,
+      },
+    });
+  };
+  const before = await pixels();
+  const count = card.locator(".card-photo-count");
+  const firstCount = await count.innerText();
+  const firstSrc = await current.getAttribute("src");
+  const url = page.url();
+  hold = true;
+  await card.getByRole("button", { name: "Foto siguiente" }).click();
+  await expect(card.getByRole("status")).toHaveText("Cargando foto…");
+  await expect(count).toHaveText(firstCount);
+  await expect(current).toHaveAttribute("src", firstSrc!);
+  await expect(
+    card.getByRole("button", { name: "Foto siguiente" }),
+  ).toBeDisabled();
+  await expect(card.locator(".card-photo-pending")).toHaveAttribute(
+    "loading",
+    "eager",
+  );
+  const targetSrc = await card
+    .locator(".card-photo-pending")
+    .getAttribute("src");
+  expect((await pixels()).equals(before)).toBe(true);
+  hold = false;
+  release();
+  await expect(count).toHaveText(`2/${firstCount.split("/")[1]}`);
+  await expect(current).toHaveAttribute("src", targetSrc!);
+  await expect
+    .poll(() =>
+      current.evaluate(
+        (image: HTMLImageElement) => image.complete && image.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+  expect((await pixels()).equals(before)).toBe(false);
+  await expect(
+    card.getByRole("button", { name: "Foto siguiente" }),
+  ).toBeEnabled();
+  await expect(card.locator(".card-photo-pending")).toHaveCount(0);
+  expect(page.url()).toBe(url);
+});
+
+test("failed gallery photos do not advance the counter and can be retried", async ({
+  page,
+}) => {
+  let fail = false;
+  await page.route("**/storage/v1/object/public/property-photos/**", (route) =>
+    fail
+      ? route.abort()
+      : route.fulfill({
+          contentType: "image/svg+xml",
+          body: '<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="#2457cc"/></svg>',
+        }),
+  );
+  await page.goto("/alquileres");
+  const card = page
+    .locator(".property-card")
+    .filter({
+      has: page.getByRole("button", { name: "Foto siguiente", exact: true }),
+    })
+    .first();
+  await card.scrollIntoViewIfNeeded();
+  const count = card.locator(".card-photo-count");
+  const firstCount = await count.innerText();
+  const firstSrc = await card
+    .locator(".card-photo-current")
+    .getAttribute("src");
+  fail = true;
+  await card.getByRole("button", { name: "Foto siguiente" }).click();
+  await expect(card.getByRole("status")).toContainText(
+    "No se pudo cargar la foto",
+  );
+  await expect(count).toHaveText(firstCount);
+  await expect(card.locator(".card-photo-current")).toHaveAttribute(
+    "src",
+    firstSrc!,
+  );
+  await expect(
+    card.getByRole("button", { name: "Foto siguiente" }),
+  ).toBeEnabled();
+  fail = false;
+  await card.getByRole("button", { name: "Foto siguiente" }).click();
+  await expect(count).toHaveText(`2/${firstCount.split("/")[1]}`);
+  await expect(card.getByRole("status")).toHaveCount(0);
 });
 
 test("public reviews require consent and send only name, stars and comment; no real writes", async ({

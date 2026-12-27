@@ -393,6 +393,29 @@ em {
   font-variant-numeric: tabular-nums;
   pointer-events: none;
 }
+.card-photo-link .card-photo-pending {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.card-photo-feedback {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  right: 14px;
+  border-radius: 6px;
+  padding: 7px 10px;
+  color: #fff;
+  background: #242122d9;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  pointer-events: none;
+}
+.card-photo-arrow:disabled {
+  cursor: progress;
+}
 .card-photo-arrow {
   position: absolute;
   top: 50%;

@@ -31,6 +31,7 @@ import {
   uniqueCities,
 } from "@/lib/catalog-utils.mjs";
 import { CONTACT_PHONE, TIKTOK_URL } from "@/lib/site";
+import { PROPERTY_TYPES, propertyTypeLabel } from "@/lib/property-types.mjs";
 
 const decorativeHouse =
   "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=85";
@@ -57,7 +58,7 @@ export function Catalog({
       properties.filter(
         (p) =>
           locationMatches(city, p.city, p.neighborhood) &&
-          (!type || p.type === type) &&
+          (!type || propertyTypeLabel(p.type) === type) &&
           (!budget || (p.currency === currency && p.price <= Number(budget))),
       ),
     [properties, city, type, budget, currency],
@@ -195,7 +196,7 @@ export function Catalog({
               <div className="select-wrap">
                 <select value={type} onChange={(e) => setType(e.target.value)}>
                   <option value="">Todos los tipos</option>
-                  {["Apartamento", "Casa", "Local", "Oficina"].map((t) => (
+                  {PROPERTY_TYPES.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
                 </select>
@@ -253,7 +254,7 @@ export function Catalog({
           </div>
           <div className="catalog-toolbar">
             <div className="chips">
-              {["", "Apartamento", "Casa", "Local", "Oficina"].map((t) => (
+              {["", ...PROPERTY_TYPES].map((t) => (
                 <button
                   key={t}
                   onClick={() => setType(t)}

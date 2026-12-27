@@ -31,7 +31,7 @@ export const emptyProperty = (): Property => ({
   description: "",
   city: "",
   neighborhood: "",
-  type: "Apartamento",
+  type: "Departamento",
   price: 0,
   currency: "USD",
   bedrooms: 0,

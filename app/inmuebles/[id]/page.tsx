@@ -17,6 +17,7 @@ import { money, whatsapp, photoUrl } from "@/lib/supabase";
 import { getPublishedProperty } from "@/lib/properties";
 import { countLabel, formatCity, propertyTitle } from "@/lib/catalog-utils.mjs";
 import { SITE_NAME, SITE_URL, TIKTOK_URL } from "@/lib/site";
+import { propertyTypeLabel } from "@/lib/property-types.mjs";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ id: string }> };
@@ -100,7 +101,7 @@ export default async function PropertyPage({ params }: Props) {
       </header>
       <main className="container section">
         <span className="eyebrow">
-          {p.type} EN ALQUILER · {p.status}
+          {propertyTypeLabel(p.type)} EN ALQUILER · {p.status}
         </span>
         <h1 style={{ fontSize: "clamp(32px,4vw,55px)", margin: "18px 0" }}>
           {title}

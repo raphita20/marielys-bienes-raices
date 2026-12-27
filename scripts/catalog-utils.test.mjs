@@ -7,6 +7,29 @@ import {
   countLabel,
   propertyTitle,
 } from "../lib/catalog-utils.mjs";
+import { PROPERTY_TYPES, propertyTypeLabel } from "../lib/property-types.mjs";
+
+test("requested categories include land and preserve legacy apartments", () => {
+  assert.deepEqual(PROPERTY_TYPES, [
+    "Departamento",
+    "Casa",
+    "Local",
+    "Oficina",
+    "Terreno",
+  ]);
+  assert.equal(propertyTypeLabel("Apartamento"), "Departamento");
+  for (const type of PROPERTY_TYPES)
+    assert.equal(propertyTypeLabel(type), type);
+  assert.equal(
+    propertyTitle({
+      title: "Apartamento",
+      city: "Portoviejo",
+      neighborhood: "Centro",
+      bedrooms: 1,
+    }),
+    "Departamento de 1 habitación en Centro",
+  );
+});
 
 test("locations ignore case, accents, whitespace and punctuation", () => {
   assert.equal(normalizeLocation("  PORTOVIÉJO- "), "portoviejo");

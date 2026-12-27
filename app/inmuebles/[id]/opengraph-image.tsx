@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPublishedProperty } from "@/lib/properties";
 import { countLabel, formatCity, propertyTitle } from "@/lib/catalog-utils.mjs";
 import { money, photoUrl } from "@/lib/supabase";
+import { propertyTypeLabel } from "@/lib/property-types.mjs";
 
 export const dynamic = "force-dynamic";
 export const alt = "Inmueble en alquiler · Marielys Carvajal";
@@ -101,7 +102,7 @@ export default async function PropertyShareImage({
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 22, color: "#494144" }}>
-            {p.type} en alquiler · {formatCity(p.city)}
+            {propertyTypeLabel(p.type)} en alquiler · {formatCity(p.city)}
           </div>
           <div
             style={{

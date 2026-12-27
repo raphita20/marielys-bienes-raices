@@ -25,6 +25,7 @@ import type { OwnerStore } from "@/lib/owner-store";
 import { money, type Property } from "@/lib/supabase";
 import { preparePropertyPhoto } from "@/lib/property-photo";
 import { countLabel, formatCity } from "@/lib/catalog-utils.mjs";
+import { PROPERTY_TYPES, propertyTypeLabel } from "@/lib/property-types.mjs";
 
 const steps = [
   "El inmueble",
@@ -51,6 +52,7 @@ export function PropertyEditor({
 }) {
   const [draft, setDraft] = useState<Property>({
     ...property,
+    type: propertyTypeLabel(property.type),
     photos: [...property.photos],
   });
   const [newRecord, setNewRecord] = useState(isNew);
@@ -372,7 +374,7 @@ export function PropertyEditor({
               <label className="form-field full-width">
                 Título del anuncio{" "}
                 <span className="owner-field-tip">
-                  Ejemplo: Apartamento luminoso de 2 habitaciones
+                  Ejemplo: Departamento luminoso de 2 habitaciones
                 </span>
                 <input
                   required
@@ -391,7 +393,7 @@ export function PropertyEditor({
                     update("type", e.target.value as Property["type"])
                   }
                 >
-                  {["Apartamento", "Casa", "Local", "Oficina"].map((value) => (
+                  {PROPERTY_TYPES.map((value) => (
                     <option key={value}>{value}</option>
                   ))}
                 </select>

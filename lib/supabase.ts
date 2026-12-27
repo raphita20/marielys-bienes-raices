@@ -25,7 +25,8 @@ export type Property = {
   description: string;
   city: string;
   neighborhood: string;
-  type: "Apartamento" | "Casa" | "Local" | "Oficina";
+  type:
+    "Departamento" | "Casa" | "Local" | "Oficina" | "Terreno" | "Apartamento";
   price: number;
   currency: "USD" | "DOP";
   bedrooms: number;

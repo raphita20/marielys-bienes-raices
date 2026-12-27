@@ -7,6 +7,7 @@ Web de alquileres para una única propietaria. Next.js, React, TypeScript y Supa
 - Diseño adaptable a móvil en marfil, rosa suave, carbón y dorado decorativo.
 - Monograma MC redibujado con tipografía y elementos vectoriales CSS.
 - Catálogo con ubicación, tipo y presupuesto con moneda explícita.
+- Tipos: Departamento, Casa, Local, Oficina y Terreno. Los valores antiguos `Apartamento` se muestran y filtran como Departamento sin reescritura masiva. En instalaciones existentes, aplicar `supabase/migrations/003_property_types.sql` para permitir los nuevos tipos.
 - Consulta del inmueble con galería y WhatsApp configurable.
 - Panel: crear, editar, publicar/ocultar, cambiar estado y eliminar inmuebles.
 - Fotos: subir varias, ordenar, elegir portada y eliminar (20 por inmueble, 5 MB por archivo).
